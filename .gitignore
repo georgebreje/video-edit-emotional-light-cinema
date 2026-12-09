@@ -7,3 +7,17 @@ node_modules/
 *.wav
 *.log
 .cache/
+
+# Generated render output and frame dumps
+out/
+build/
+proof/**/frames/
+
+# Local Whisper model / binary cache
+whisper.cpp/
+models/
+*.bin
+
+# Secrets
+*.pem
+*.key

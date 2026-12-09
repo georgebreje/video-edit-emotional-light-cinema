@@ -1,8 +1,24 @@
 {
-  "engineStatus": "NOT_BUILT",
+  "engineStatus": "BOOTSTRAPPING",
+  "bootstrapMilestone": 3,
+  "bootstrapMilestones": {
+    "1-project": "DONE",
+    "2-rig-motions-environments": "DONE",
+    "3-visual-benchmark": "REVIEW_REQUIRED",
+    "4-audio-alignment-captions": "NOT_STARTED",
+    "5-start-continue-workflow": "NOT_STARTED"
+  },
   "activeEpisode": null,
   "episodeStatus": null,
-  "lastVerifiedStage": null,
-  "blocker": null,
+  "lastVerifiedStage": "M3 benchmark render: 20/20 tests, all ffprobe checks pass, deterministic (3 identical renders), agent frame inspection done",
+  "lastSuccessfulCheck": "2026-12-10 npm run check + npm run render:benchmark",
+  "evidence": {
+    "report": "proof/bootstrap-report.md",
+    "machine": "proof/benchmark/evidence.json",
+    "master": "proof/benchmark/benchmark-1080x1920.SILENT-FIXTURE.mp4",
+    "masterSha256": "e8f00b404b5f067e635acc488cf90ca769383f396d4f9d55c0045a0dd0aeb779",
+    "contactSheet": "proof/benchmark/contact-sheet.png"
+  },
+  "blocker": "Owner visual review of the benchmark MP4 (style + motion playback). Owner to confirm Remotion free-licence eligibility.",
   "ownerVisualApproval": false
 }

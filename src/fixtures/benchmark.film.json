@@ -1,0 +1,105 @@
+{
+  "id": "BENCHMARK-homecoming",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 420,
+  "fixture": true,
+  "shots": [
+    {
+      "id": "A-porch",
+      "environment": "FrontDoor",
+      "start": 0,
+      "end": 165,
+      "actors": [
+        {
+          "id": "father",
+          "kind": "father",
+          "x": -140,
+          "facing": 1,
+          "clips": [
+            { "motion": "walk", "start": 0, "end": 78, "params": { "toX": 450, "carry": "far" } },
+            { "motion": "stop", "start": 78, "end": 90 },
+            { "motion": "openDoor", "start": 90, "end": 150, "params": { "door": "front", "hand": "near", "reachEnd": 0.3, "releaseAt": 0.62 } },
+            { "motion": "walk", "start": 150, "end": 200, "params": { "toX": 640, "carry": "far" } }
+          ]
+        }
+      ],
+      "props": [{ "id": "briefcase", "kind": "briefcase", "heldBy": { "actor": "father", "hand": "far" } }],
+      "doors": { "front": [{ "frame": 104, "value": 0 }, { "frame": 150, "value": 1, "ease": "inOutSine" }] }
+    },
+    {
+      "id": "B-living-room",
+      "environment": "LivingRoom",
+      "start": 165,
+      "end": 420,
+      "actors": [
+        {
+          "id": "mother",
+          "kind": "mother",
+          "x": 930,
+          "facing": -1,
+          "depth": "background",
+          "depthScale": 0.78,
+          "clips": [
+            { "motion": "idle", "start": 350, "end": 405, "params": { "head": 0.2, "lean": 0.05, "ease": 40 } }
+          ]
+        },
+        {
+          "id": "father",
+          "kind": "father",
+          "x": -160,
+          "facing": 1,
+          "clips": [
+            { "motion": "walk", "start": 165, "end": 222, "params": { "toX": 300, "carry": "far" } },
+            { "motion": "stop", "start": 222, "end": 230 },
+            { "motion": "putDown", "start": 232, "end": 270, "params": { "prop": "briefcase", "hand": "far", "releaseAt": 0.55 } },
+            { "motion": "walk", "start": 272, "end": 302, "params": { "toX": 500, "stride": 0.5 } },
+            { "motion": "kneel", "start": 302, "end": 342, "params": { "frontLeg": "far", "shift": 0.05 } },
+            { "motion": "reach", "start": 342, "end": 354, "params": { "hand": "both", "target": { "kind": "point", "x": 640, "y": 1215 }, "targetFar": { "kind": "point", "x": 650, "y": 1190 }, "lean": 0.05 } },
+            { "motion": "hug", "start": 354, "end": 420, "params": {
+              "near": { "kind": "anchor", "actor": "child", "anchor": "back", "dx": 6 },
+              "far": { "kind": "anchor", "actor": "child", "anchor": "upperBack", "dx": 4 },
+              "lean": 0.3, "head": 0.4, "blend": 22 } }
+          ]
+        },
+        {
+          "id": "child",
+          "kind": "child",
+          "x": 1180,
+          "facing": -1,
+          "clips": [
+            { "motion": "walk", "start": 270, "end": 352, "params": { "toX": 640 } },
+            { "motion": "stop", "start": 352, "end": 358 },
+            { "motion": "hug", "start": 358, "end": 420, "params": {
+              "near": { "kind": "anchor", "actor": "father", "anchor": "shoulder", "dx": -8, "dy": 2 },
+              "far": { "kind": "anchor", "actor": "father", "anchor": "shoulder", "dx": -2, "dy": 10 },
+              "lean": 0.2, "head": 0.3, "blend": 20 } }
+          ]
+        }
+      ],
+      "props": [{ "id": "briefcase", "kind": "briefcase", "heldBy": { "actor": "father", "hand": "far" } }],
+      "doors": {
+        "front": [{ "frame": 0, "value": 0.92 }],
+        "hall": [{ "frame": 300, "value": 0 }, { "frame": 348, "value": 1, "ease": "inOutSine" }]
+      },
+      "camera": [
+        { "frame": 165, "zoom": 1, "cx": 540, "cy": 960 },
+        { "frame": 310, "zoom": 1, "cx": 540, "cy": 960 },
+        { "frame": 420, "zoom": 1.07, "cx": 600, "cy": 1180 }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "startFrame": 248,
+      "endFrame": 318,
+      "lines": [[{ "text": "He set" }, { "text": "the whole day", "emphasis": true }, { "text": "down" }]]
+    },
+    {
+      "startFrame": 330,
+      "endFrame": 408,
+      "lines": [[{ "text": "and let it wait" }], [{ "text": "by the door." }]]
+    }
+  ]
+}

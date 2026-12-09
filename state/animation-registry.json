@@ -1,13 +1,69 @@
 {
-  "implemented": [],
-  "planned": [
-    "idle",
-    "walk",
-    "stop",
-    "kneel",
-    "reach",
-    "hug",
-    "openDoor",
-    "putDown"
-  ]
+  "implemented": [
+    {
+      "name": "idle",
+      "source": "src/motion/motions.ts",
+      "params": { "lean": "number?", "head": "number?", "ease": "frames (default 24)" },
+      "notes": "Holds weight; optional settle into lean/head tilt. Breathing is global (solver torso extension), so it never breaks contacts.",
+      "tests": ["tests/motion.test.ts > continuity"],
+      "usedIn": ["BENCHMARK-homecoming/B mother"]
+    },
+    {
+      "name": "walk",
+      "source": "src/motion/motions.ts",
+      "params": { "toX": "number", "stride": "fraction of leg length (default 0.62)", "carry": "near|far?", "ease": "easing (default inOutSine)", "armSwing": "number (default 0.32)" },
+      "notes": "Distance-parametrised footstep plan: planted feet are constant in world space (no sliding at any speed); closing step brings feet together; refuses to walk backwards (no flips). Arm swing proportional to opposite leg offset.",
+      "tests": ["tests/motion.test.ts > walk (father/mother/child no-slide, ground contact, reach, end pose, no-backwards)"],
+      "usedIn": ["BENCHMARK-homecoming/A father x2", "BENCHMARK-homecoming/B father x2", "BENCHMARK-homecoming/B child"]
+    },
+    {
+      "name": "stop",
+      "source": "src/motion/motions.ts",
+      "params": { "dip": "fraction of leg (default 0.018)", "follow": "radians (default 0.035)" },
+      "notes": "Weight settle with pelvis dip and torso follow-through; feet planted.",
+      "tests": ["tests/motion.test.ts > continuity"],
+      "usedIn": ["BENCHMARK-homecoming/A father", "BENCHMARK-homecoming/B father", "BENCHMARK-homecoming/B child"]
+    },
+    {
+      "name": "kneel",
+      "source": "src/motion/motions.ts",
+      "params": { "frontLeg": "near|far (default far)", "shift": "fraction of height (default 0.05)", "restHand": "boolean (default true)" },
+      "notes": "Front foot steps forward, back foot slides then pivots about the toe onto tucked toes, pelvis lowers until the back knee meets the floor; hand rests on front knee.",
+      "tests": ["tests/motion.test.ts > kneel (knee on ground, toe on ground, front foot planted)"],
+      "usedIn": ["BENCHMARK-homecoming/B father"]
+    },
+    {
+      "name": "reach",
+      "source": "src/motion/motions.ts",
+      "params": { "hand": "near|far|both", "target": "TargetRef", "targetFar": "TargetRef?", "lean": "number", "ease": "easing" },
+      "notes": "Two-bone IK to point / actor anchor / door handle / prop grip, blended in angle space.",
+      "tests": ["tests/motion.test.ts > continuity", "tests/benchmark.test.ts > arms reach"],
+      "usedIn": ["BENCHMARK-homecoming/B father"]
+    },
+    {
+      "name": "hug",
+      "source": "src/motion/motions.ts",
+      "params": { "near": "TargetRef", "far": "TargetRef", "lean": "number", "head": "number", "blend": "frames", "sway": "radians", "pelvisDx": "fraction" },
+      "notes": "Arms to partner anchors (resolved after all torsos, so mutual hugs are not cyclic); lean in, rest head, slow sway once settled.",
+      "tests": ["tests/benchmark.test.ts > hug contact (all four arms reach)"],
+      "usedIn": ["BENCHMARK-homecoming/B father", "BENCHMARK-homecoming/B child"]
+    },
+    {
+      "name": "openDoor",
+      "source": "src/motion/motions.ts",
+      "params": { "door": "door id", "hand": "near|far", "reachEnd": "0..1", "releaseAt": "0..1", "lean": "number" },
+      "notes": "Hand IKs to the live door handle and follows it while the door's own keyframes swing it; releases at a frozen handle point and relaxes.",
+      "tests": ["tests/benchmark.test.ts > every frame arms reach / no pops (shot A)"],
+      "usedIn": ["BENCHMARK-homecoming/A father"]
+    },
+    {
+      "name": "putDown",
+      "source": "src/motion/motions.ts",
+      "params": { "prop": "prop id", "hand": "near|far", "releaseAt": "0..1", "dip": "fraction of leg", "bend": "radians", "dx": "px?" },
+      "notes": "Knee and hip bend until the carried prop's bottom meets the floor exactly; prop is released there and never moves again.",
+      "tests": ["tests/benchmark.test.ts > briefcase rests exactly on the floor"],
+      "usedIn": ["BENCHMARK-homecoming/B father"]
+    }
+  ],
+  "planned": ["run", "turn", "sit", "stand", "lookDown", "hesitate", "holdHands", "comfort", "carry", "pickUp", "holdChild", "giveObject", "switchLight"]
 }

@@ -1,0 +1,35 @@
+{
+  "name": "emotional-light-cinema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local deterministic 2D vector animation engine for Emotional Light Cinema shorts (Remotion + React + TypeScript).",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test",
+    "render:benchmark": "tsx scripts/render-benchmark.ts",
+    "stills": "tsx scripts/stills.ts",
+    "diag:pose": "tsx scripts/diag-hug.ts"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "5.3.1",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/bundler": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
