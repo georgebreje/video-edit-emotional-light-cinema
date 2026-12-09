@@ -1,0 +1,34 @@
+{
+  "name": "Emotional Light Cinema",
+  "version": "1.0",
+  "lockedDirection": true,
+  "palette": {
+    "midnight": "#0A161D",
+    "forest": "#263632",
+    "earth": "#695D52",
+    "warmth": "#D9B889",
+    "light": "#FFCF88",
+    "ivory": "#EFE4D1",
+    "father": "#978977",
+    "mother": "#D3B995",
+    "child": "#E4C99E"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "finalHoldMs": 800
+  },
+  "caption": {
+    "maxLines": 2,
+    "fontSizePx": 54,
+    "safeMarginsPx": {
+      "top": 220,
+      "bottom": 420,
+      "left": 90,
+      "right": 180
+    }
+  },
+  "language": "en",
+  "defaultsAreAdjustable": true
+}

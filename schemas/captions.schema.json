@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "audioSha256",
+    "scriptSha256",
+    "provider",
+    "words",
+    "cues"
+  ],
+  "properties": {
+    "audioSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scriptSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/timedText"
+      }
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/timedText"
+      }
+    }
+  },
+  "$defs": {
+    "timedText": {
+      "type": "object",
+      "required": [
+        "text",
+        "startMs",
+        "endMs"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

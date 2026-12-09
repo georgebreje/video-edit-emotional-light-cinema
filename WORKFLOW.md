@@ -1,0 +1,19 @@
+# Production workflow
+One active episode at a time; IDs EP-001, EP-002, etc. Store files in episodes/<id>/; paths relative to repo and portable. State is persisted atomically in state/production-state.json, plus per-episode manifest. Keep separate script/audio hashes; if inputs change, invalidate alignment/timeline/render. Resume from last verified stage. No overwrite of delivered version without retaining old output.
+
+## A — START
+1. Read history and performance (if available). Generate 3 original concepts internally, select one for clarity, emotional arc, novelty and feasible animation. Optional topic overrides selection. Record chosen concept and alternatives briefly in idea.md.
+2. Write script.txt (spoken English only, no directions, labels, SSML, brackets). Target 45–85 words / ~20–40 sec; pacing may vary, real audio determines duration. Save script direction, visual hook and payoff separately in idea.md. Use voice consistently if owner chose one; do not choose paid voices on owner's behalf.
+3. Produce storyboard.json using schemas/storyboard.schema.json. Every beat ties to a verbatim anchor phrase in script, with proposed duration only as planning. Validate assets, add new reusable motions only as needed. Plan safe-area subtitles.
+4. Save manifest and set AWAITING_VOICE. Present script verbatim for copy/paste, exact absolute path to episodes/<id>/voiceover.mp3, and voice direction (warm, intimate, measured). Stop here. If START is repeated with active episode, show current state rather than generate duplicates.
+
+## B — CONTINUE
+1. Confirm voiceover.mp3 exists, decodes, duration, and matches script. Probe with ffprobe. Use local Whisper as default, normalize real word timestamps to captions.json; reconcile transcription with script without inventing times; flag unmatched words. Optional ElevenLabs forced alignment only if authorized. Never use estimated timestamps for final. Preserve pauses. Produce SRT and alignment report. If mismatch material, stop and request corrected voice/script.
+2. Set durationFrames = ceil((audioDurationMs + finalHoldMs)/1000 * fps). Default final hold 800ms, adjustable. Use real alignment to place beat boundaries, choose transitions at phrase breaks; avoid chopping words, no arbitrary stretching of narration. Validate ordered nonoverlapping caption cues and scene coverage. Persist timeline.json.
+3. Compose scene graph using registries; render preview with narration and captions. Inspect contact sheet and key moments (including boundary frames and hand/foot contacts). Repair failures. If visual/audio review not possible mark REVIEW_REQUIRED, not READY. Render final 1080×1920 H.264/AAC MP4. Probe metadata, ensure audio exists and is not silent, check duration and levels. Export thumbnail from actual compelling frame, not unrelated AI image.
+4. Produce facebook.txt, instagram.txt, tiktok.txt, youtube.txt (title + description), captions.srt, captions.json, thumbnail.png, quality-report.md. Social captions differ by platform, original, natural, short, no fake engagement bait or unsupported claims. Provide optional hashtags sparingly. No autopost.
+5. Deliver actual paths, QA findings and remaining limitations. Mark READY only when required checks pass; if pending owner playback, mark REVIEW_REQUIRED. On explicit owner approval mark READY. Never mark PUBLISHED until owner confirms publication; record performance only from provided data.
+
+## States
+NOT_BUILT → BOOTSTRAPPING → REVIEW_REQUIRED (bootstrap) → ENGINE_READY.
+Episode: DRAFT → AWAITING_VOICE → ALIGNING → ANIMATING → RENDERING → QA → READY or REVIEW_REQUIRED/BLOCKED → PUBLISHED only by owner confirmation. State must distinguish engine and episode; on failure persist last successful stage and error. On CONTINUE resume, check hashes and output evidence. No background processes assumed after session ends.

@@ -1,0 +1,13 @@
+{
+  "implemented": [],
+  "planned": [
+    "idle",
+    "walk",
+    "stop",
+    "kneel",
+    "reach",
+    "hug",
+    "openDoor",
+    "putDown"
+  ]
+}

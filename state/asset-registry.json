@@ -1,0 +1,24 @@
+{
+  "implemented": [],
+  "planned": [
+    "FrontDoor",
+    "LivingRoom",
+    "Bedroom",
+    "QuietStreet",
+    "Kitchen",
+    "Workplace",
+    "Door",
+    "Window",
+    "Lamp",
+    "Lantern",
+    "Sofa",
+    "Table",
+    "Chair",
+    "Bed",
+    "Clock",
+    "Briefcase",
+    "father",
+    "mother",
+    "child"
+  ]
+}

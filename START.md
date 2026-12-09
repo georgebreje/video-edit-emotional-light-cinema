@@ -1,0 +1,1 @@
+Send BOOTSTRAP on first use. When the prototype is approved and state says ENGINE_READY, send START (or START: your topic). Copy script.txt into ElevenLabs, save voiceover.mp3 at the exact path reported, then send CONTINUE. Use STATUS to resume across sessions.
