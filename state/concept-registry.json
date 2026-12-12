@@ -1,0 +1,58 @@
+{
+  "purpose": "Novelty registry. Every concept chosen at START is added here before any script is written, with its rejected alternatives. New candidates must differ from every entry (see WORKFLOW.md A1). Publication data lives in published-stories.json; this file records what was used, published or not.",
+  "fields": {
+    "id": "EP-xxx, or a non-episode reference",
+    "status": "benchmark | example | active | delivered | published | abandoned",
+    "format": "One of the STORY_BIBLE formats: same problem/two choices, hidden sacrifice, child's perspective, late realization, small act/large impact",
+    "perspective": "father | mother | child (whose point of view carries the story)",
+    "hook": "What happens in the first 1–3 s (visual action and/or first line)",
+    "device": "The central visual device: the one image or action the story turns on",
+    "signatureLight": "The motivated light change (door opening, lamp switched on, shared lantern, window spill, receding shadow...)",
+    "actors": "Characters on screen",
+    "environments": "Settings used",
+    "props": "Props that carry meaning",
+    "payoff": "How it ends (image + final line, if any)",
+    "scores": "1–5 per criterion: clarity, distinctiveness, emotionalStakes, feasibility (see prompts/creative-director.md)",
+    "rejected": "The other candidates: one-line summary, scores, reason for rejection"
+  },
+  "entries": [
+    {
+      "id": "BENCHMARK-homecoming",
+      "status": "benchmark",
+      "format": "none (silent visual fixture, no narration)",
+      "perspective": "father",
+      "hook": "Father arrives at the front door at night",
+      "device": "Homecoming: father opens the door, sets the briefcase down, kneels; child runs into a hug",
+      "signatureLight": "Front door spill grows with the door gap; hall door opens on the mother in warm backlight",
+      "actors": ["father", "child", "mother"],
+      "environments": ["FrontDoor", "LivingRoom"],
+      "props": ["briefcase", "floor lamp"],
+      "payoff": "Hug on the floor; mother at the hall door",
+      "scores": null,
+      "rejected": []
+    },
+    {
+      "id": "EP-EXAMPLE",
+      "status": "example",
+      "format": "late realization",
+      "perspective": "father",
+      "hook": "\"Every evening, he came home exhausted.\"",
+      "device": "The child's repeated question (\"Dad, can we play?\") answered with \"tomorrow\" until the child stops asking",
+      "signatureLight": "not specified (writing reference only)",
+      "actors": ["father", "child"],
+      "environments": ["not specified"],
+      "props": [],
+      "payoff": "\"He needed him today.\"",
+      "scores": null,
+      "rejected": []
+    }
+  ],
+  "alreadyUsed": {
+    "note": "Summary of the entries above, so new concepts avoid them. Update it with every new entry.",
+    "devices": ["homecoming through the front door + kneel + hug", "repeated child question answered with 'tomorrow'"],
+    "hooks": ["father arriving at the front door at night", "\"Every evening, he came home exhausted.\""],
+    "environments": ["FrontDoor", "LivingRoom"],
+    "perspectives": ["father", "father"],
+    "payoffLines": ["\"He needed him today.\""]
+  }
+}

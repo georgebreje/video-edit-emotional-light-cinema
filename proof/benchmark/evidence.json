@@ -1,0 +1,397 @@
+{
+  "generatedAt": "2026-12-09T23:04:10.572Z",
+  "note": "SILENT VISUAL FIXTURE. Not narration. Captions are a typography sample, not timed to any audio.",
+  "film": "BENCHMARK-homecoming",
+  "durationFrames": 420,
+  "host": {
+    "platform": "win32",
+    "node": "v24.19.0",
+    "cpus": 8
+  },
+  "renders": [
+    {
+      "variant": "draft",
+      "file": "proof/benchmark/benchmark-draft-540x960.SILENT-FIXTURE.mp4",
+      "sha256": "f5d4accdc0c60bc42ffe03fc2d131ab4006600fcc25385789b8a15fb27c94a1d",
+      "renderSeconds": 41.429,
+      "reusedExistingRender": false,
+      "checks": [
+        {
+          "name": "has video stream",
+          "pass": true,
+          "detail": "h264"
+        },
+        {
+          "name": "codec h264",
+          "pass": true,
+          "detail": "h264"
+        },
+        {
+          "name": "resolution 540x960",
+          "pass": true,
+          "detail": "540x960"
+        },
+        {
+          "name": "pix_fmt yuv420p",
+          "pass": true,
+          "detail": "yuv420p"
+        },
+        {
+          "name": "30 fps",
+          "pass": true,
+          "detail": "30/1"
+        },
+        {
+          "name": "frame count 420",
+          "pass": true,
+          "detail": "420"
+        },
+        {
+          "name": "duration within 1 frame (+codec tolerance ≤100ms)",
+          "pass": true,
+          "detail": "14.000s vs 14.000s"
+        },
+        {
+          "name": "no audio track (silent fixture by design)",
+          "pass": true,
+          "detail": "0 audio streams"
+        },
+        {
+          "name": "file non-empty",
+          "pass": true,
+          "detail": "710397 bytes"
+        }
+      ],
+      "frameDiff": {
+        "count": 419,
+        "mean": 0.5518855136205247,
+        "max": 27.1136,
+        "maxAt": 165,
+        "top": [
+          {
+            "frame": 165,
+            "diff": 27.1136
+          },
+          {
+            "frame": 336,
+            "diff": 1.449
+          },
+          {
+            "frame": 334,
+            "diff": 1.42255
+          },
+          {
+            "frame": 331,
+            "diff": 1.37451
+          },
+          {
+            "frame": 369,
+            "diff": 1.37247
+          },
+          {
+            "frame": 330,
+            "diff": 1.36149
+          },
+          {
+            "frame": 367,
+            "diff": 1.36005
+          },
+          {
+            "frame": 364,
+            "diff": 1.35664
+          }
+        ],
+        "longestStill": 14
+      },
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "mime_codec_string": "avc1.64001f",
+            "width": 540,
+            "height": 960,
+            "coded_width": 544,
+            "coded_height": 960,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 5,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "time_base": "1/90000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 1260000,
+            "duration": "14.000000",
+            "bit_rate": "402615",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "420",
+            "nb_read_frames": "420",
+            "extradata_size": 46,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler"
+            }
+          }
+        ],
+        "format": {
+          "filename": "C:\\Users\\georg\\repos\\emotional-light-cinema\\proof\\benchmark\\benchmark-draft-540x960.SILENT-FIXTURE.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "14.000000",
+          "size": "710397",
+          "bit_rate": "405941",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.100",
+            "comment": "Made with Remotion 4.0.549"
+          }
+        }
+      }
+    },
+    {
+      "variant": "full",
+      "file": "proof/benchmark/benchmark-1080x1920.SILENT-FIXTURE.mp4",
+      "sha256": "e8f00b404b5f067e635acc488cf90ca769383f396d4f9d55c0045a0dd0aeb779",
+      "renderSeconds": 120.682,
+      "reusedExistingRender": false,
+      "checks": [
+        {
+          "name": "has video stream",
+          "pass": true,
+          "detail": "h264"
+        },
+        {
+          "name": "codec h264",
+          "pass": true,
+          "detail": "h264"
+        },
+        {
+          "name": "resolution 1080x1920",
+          "pass": true,
+          "detail": "1080x1920"
+        },
+        {
+          "name": "pix_fmt yuv420p",
+          "pass": true,
+          "detail": "yuv420p"
+        },
+        {
+          "name": "30 fps",
+          "pass": true,
+          "detail": "30/1"
+        },
+        {
+          "name": "frame count 420",
+          "pass": true,
+          "detail": "420"
+        },
+        {
+          "name": "duration within 1 frame (+codec tolerance ≤100ms)",
+          "pass": true,
+          "detail": "14.000s vs 14.000s"
+        },
+        {
+          "name": "no audio track (silent fixture by design)",
+          "pass": true,
+          "detail": "0 audio streams"
+        },
+        {
+          "name": "file non-empty",
+          "pass": true,
+          "detail": "1926175 bytes"
+        }
+      ],
+      "frameDiff": {
+        "count": 419,
+        "mean": 0.5448389834158717,
+        "max": 27.1379,
+        "maxAt": 165,
+        "top": [
+          {
+            "frame": 165,
+            "diff": 27.1379
+          },
+          {
+            "frame": 365,
+            "diff": 1.36116
+          },
+          {
+            "frame": 336,
+            "diff": 1.36076
+          },
+          {
+            "frame": 335,
+            "diff": 1.34656
+          },
+          {
+            "frame": 329,
+            "diff": 1.34417
+          },
+          {
+            "frame": 369,
+            "diff": 1.3431
+          },
+          {
+            "frame": 330,
+            "diff": 1.33394
+          },
+          {
+            "frame": 337,
+            "diff": 1.32987
+          }
+        ],
+        "longestStill": 14
+      },
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "mime_codec_string": "avc1.640032",
+            "width": 1080,
+            "height": 1920,
+            "coded_width": 1088,
+            "coded_height": 1920,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 50,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 5,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "time_base": "1/90000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 1260000,
+            "duration": "14.000000",
+            "bit_rate": "1097308",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "420",
+            "nb_read_frames": "420",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler"
+            }
+          }
+        ],
+        "format": {
+          "filename": "C:\\Users\\georg\\repos\\emotional-light-cinema\\proof\\benchmark\\benchmark-1080x1920.SILENT-FIXTURE.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "14.000000",
+          "size": "1926175",
+          "bit_rate": "1100671",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.100",
+            "comment": "Made with Remotion 4.0.549"
+          }
+        }
+      }
+    }
+  ],
+  "contactSheet": "proof/benchmark/contact-sheet.png (every 15th frame)",
+  "keyframes": [
+    0,
+    40,
+    60,
+    92,
+    112,
+    128,
+    150,
+    164,
+    165,
+    200,
+    236,
+    253,
+    268,
+    285,
+    302,
+    322,
+    342,
+    352,
+    360,
+    376,
+    400,
+    419
+  ],
+  "totalSeconds": 186.394
+}
