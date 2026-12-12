@@ -10,7 +10,7 @@ import { toWhisperWav } from "./audio";
 export const WHISPER_DIR = path.resolve(".cache/whisper");
 /** whisper.cpp release used on Windows by @remotion/install-whisper-cpp (prebuilt binary). */
 export const WHISPER_CPP_VERSION = "1.5.5";
-export const DEFAULT_WHISPER_MODEL = "medium.en";
+export const DEFAULT_WHISPER_MODEL = "small.en";
 
 export interface AsrResult {
   provider: string;
@@ -45,7 +45,8 @@ const transcribeWhisper = async (audio: string, workDir: string, model: string):
     );
   }
   const w = await loadWhisper();
-  const wav = path.join(workDir, "voiceover.16k.wav");
+  // whisper.cpp runs from its own folder: hand it an absolute path.
+  const wav = path.resolve(workDir, "voiceover.16k.wav");
   toWhisperWav(audio, wav);
   const out = await w.transcribe({
     inputPath: wav,

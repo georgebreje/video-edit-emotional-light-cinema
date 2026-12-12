@@ -77,7 +77,13 @@ export const resolveAnchor = (words: readonly AlignedWord[], ref: AnchorRef): Re
     ms = prevEnd + Math.max(0, w.startMs - prevEnd) / 2;
   }
   ms += ref.offsetMs ?? 0;
-  const warning = w.status === "substituted" ? `anchor "${ref.spoken}" bound to "${w.text}", heard as "${w.heard}"` : undefined;
+  const warnings: string[] = [];
+  if (w.status === "substituted") warnings.push(`anchor "${ref.spoken}" bound to "${w.text}", heard as "${w.heard}"`);
+  // An edge inside continuous speech is placed, not measured (±~200 ms); pause edges and "before" are measured.
+  const side = edge === "end" ? "end" : "start";
+  if (w.edges && edge !== "before" && w.edges[side] === "inner")
+    warnings.push(`anchor "${ref.spoken}" uses the ${side} of "${w.text}" inside continuous speech (placed ±~200 ms, not measured): check it in the preview, or anchor to a pause`);
+  const warning = warnings.length ? warnings.join("; ") : undefined;
   return { ms: Math.max(0, ms), wordIndex: k, ...(warning ? { warning } : {}) };
 };
 

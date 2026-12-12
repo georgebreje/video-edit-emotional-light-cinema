@@ -32,7 +32,8 @@ export const synthesizeFixtureVoice = (text: string, outWav: string, voice = "Mi
     `$s.SetOutputToWaveFile(${psString(outWav)}, $fmt)`,
     "$w = New-Object System.Collections.ArrayList",
     "$s.add_SpeakProgress({ param($x, $e) [void]$w.Add(@{ text = $e.Text; startMs = [int]$e.AudioPosition.TotalMilliseconds }) })",
-    `$s.Speak(${psString(text)})`,
+    // stdin is read line by line: a multi-line literal would break the script.
+    `$s.Speak(${psString(text.replace(/\s+/g, " ").trim())})`,
     "$s.SetOutputToNull(); $s.Dispose()",
     "ConvertTo-Json -InputObject @($w) -Compress",
   ].join("\n");

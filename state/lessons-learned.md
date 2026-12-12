@@ -20,3 +20,8 @@ Record actual observed results only.
 - **"A clip starts" is not "something visible happens".** The hook fallback passed on a walk that began off-screen. Only measured facts get an automatic OK; anything else goes to visual review.
 - **PowerShell execution policy blocks `.ps1` files here.** Keep helpers in TypeScript and pass PowerShell commands on stdin; don't change the policy.
 - Prove a check can fail: the sync check was tested against a deliberately delayed copy (+120 ms measured exactly), not only against good files.
+
+## 2026-12-12 — local Whisper (M4)
+- whisper.cpp token timestamps get the words right but not the pauses: the word after a pause starts where the previous word ended (up to 1.2 s off on the fixture). Never anchor or cut on raw Whisper times; `align` corrects them from measured pauses (`src/pipeline/refine.ts`).
+- Pause edges are reliable after correction (≤ 60 ms on fixtures); boundaries inside continuous speech are only placed (worst 190 ms). Anchor exact gestures to pauses.
+- whisper.cpp runs from its own folder: pass absolute paths. The PowerShell stdin trick needs single-line string literals.

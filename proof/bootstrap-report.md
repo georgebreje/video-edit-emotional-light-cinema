@@ -99,7 +99,7 @@ Milestone 5: resumable START/CONTINUE CLI with state transitions tested (missing
 The owner explicitly accepted the documented benchmark limitations and asked to start Milestone 4. This is acceptance of limitations, not a full visual approval (`state/production-state.json` keeps `ownerVisualApproval: false` and records the acceptance separately).
 
 ## Milestone 4: audio, alignment, captions, timeline, packaging (2026-12-12)
-Status: **implemented and verified on a FIXTURE voice**. Real local Whisper is **not yet installed**: it needs a one-time download that the owner has not yet approved. Real narration QA is pending until the first CONTINUE.
+Status: **implemented and verified on a FIXTURE voice, both with the synthesizer's timings and with local Whisper** (installed 2026-12-12 with owner permission). Real narration QA is pending until the first CONTINUE or an owner voice sample.
 
 ### What was built
 | Piece | Where | What it does |
@@ -109,20 +109,21 @@ Status: **implemented and verified on a FIXTURE voice**. Real local Whisper is *
 | Captions | `src/pipeline/captions.ts` | Phrase groups of 2–6 words, broken at punctuation, pauses ≥ 350 ms or line capacity. A group or line never ends on a weak word. Optional `captions.override.json` (explicit groups, amber emphasis). Two balanced lines of ≤ 28 chars. SRT export |
 | Word anchors | `src/pipeline/anchors.ts` | `{"spoken": "<phrase>", "word"?, "occurrence"?, "edge": "start" \| "end" \| "before", "offsetMs"?}`. Missing, ambiguous or unheard anchors are errors, with no fallback time. The key is `spoken`, so it cannot collide with motion targets (`{"kind": "anchor", "anchor": "back"}`) |
 | Episode film | `src/pipeline/film.ts` | `film.template.json` (frame values may be anchors; omitted ends run to the next start) → `film.json` + `timeline.json`. Duration = ceil((audio + hold) × fps). A cut inside a heard word is an error |
+| Timing correction | `src/pipeline/refine.ts` | Whisper knows the words but not the pauses (raw errors up to 1.2 s after pauses). Measured pauses are assigned to word gaps by dynamic programming (ASR gap time, punctuation, speaking rate). Pause and speech edges become measured times; boundaries inside continuous speech are placed from ASR + letter counts and marked `edges: inner`. Anchors on an inner edge produce a warning. A word left inside a pause stops `align` |
 | Signal analysis | `src/pipeline/signal.ts` | RMS windows, speech onset/end from the signal (peak − 26 dB), silences, FFT cross-correlation |
 | Audio I/O | `scripts/lib/audio.ts` | ffprobe probe + full decode. Two-pass `loudnorm` (linear) then a measured static trim to −16 LUFS, true peak ≤ −1.5 dBTP. EBU R128 measurement. Mux (video copied, AAC 192k, padded). Sync measured by correlation over 3 s windows every 4 s |
-| ASR | `scripts/lib/asr.ts` | `whisper` (whisper.cpp 1.5.5 via `@remotion/install-whisper-cpp` 4.0.549, token timestamps, en) or `fixture:<json>` (refuses files not marked `"fixture": true`). ElevenLabs forced alignment is not implemented (needs permission + key) |
+| ASR | `scripts/lib/asr.ts` | `whisper` (whisper.cpp 1.5.5 via `@remotion/install-whisper-cpp` 4.0.549, token timestamps, en; default model `small.en`) or `fixture:<json>` (refuses files not marked `"fixture": true`). ElevenLabs forced alignment is not implemented (needs permission + key) |
 | Fixture voice | `scripts/lib/fixture-voice.ts` | Offline Windows System.Speech voice plus its word positions, for engine tests only |
 | Validation | `scripts/lib/schemas.ts` + `schemas/*.json` | Ajv 8.20.0, JSON Schema 2020-12. Captions/timeline schemas now carry hashes, fixture/estimated flags and unheard words. Storyboard actions accept an optional `at` word binding |
 
 Commands (names verified in `package.json`; run from the repo root):
-`npm run align -- EP-xxx [--asr whisper|fixture:<file>] [--model medium.en] [--min-match 0.95]` ·
+`npm run align -- EP-xxx [--asr whisper|fixture:<file>] [--model small.en] [--min-match 0.95] [--refine auto|on|off]` ·
 `npm run timeline -- EP-xxx [--hold-ms 800]` ·
 `npm run render:episode -- EP-xxx [--draft]` ·
 `npm run qa -- EP-xxx [--draft]` ·
 `npm run validate -- EP-xxx` ·
-`npm run fixture:e2e [-- --full]` ·
-`npm run whisper:install -- [--model medium.en]` (**network download; owner permission required**).
+`npm run fixture:e2e [-- --full] [-- --asr whisper]` ·
+`npm run whisper:install -- [--model small.en]` (network download; done once on 2026-12-12 with owner permission).
 Each accepts `--dir <folder>` and `--audio <file>`. A final render never overwrites `final.mp4`: the previous one moves to `versions/`.
 
 ### Automated results (actual)
@@ -141,6 +142,14 @@ Each accepts `--dir <folder>` and `--audio <file>`. A final render never overwri
 - Thumbnail rendered at the anchored frame 358 ("held").
 - Render time 129 s for the full render, ~46–75 s for the 540×960 draft.
 
+### Local Whisper (installed 2026-12-12, owner approved)
+- Downloaded whisper.cpp 1.5.5 Windows binary (Remotion mirror) and `ggml-small.en.bin` (487,614,201 bytes; SHA-1 `db8a495a91d927739e50b3fc1cc4c6b8f6c2d022`, equal to the hash published by whisper.cpp) into `.cache/whisper/` (gitignored). Transcription runs offline.
+- On the fixture voice: **100 % word match**. Raw Whisper word starts were off by median 115 ms, **max 1205 ms**: after every pause the next word started where the previous one ended (e.g. "Inside" 1.2 s early, which would have moved the cut). That is why `src/pipeline/refine.ts` exists.
+- After timing correction, measured against the synthesizer's word starts (`proof/m4/whisper/timing-check.json`): all 5 pauses placed after the right word; word starts median 50 ms, **max 90 ms**; edges at pauses within 60 ms.
+- Second check on a longer, different text (EP-EXAMPLE script, 45 words, Zira voice): 100 % match; all 11 pauses placed after the right word; raw starts max 810 ms → corrected median 35 ms, **max 190 ms** (worst cases inside continuous speech). Snapping inner boundaries to energy dips was tried and did not lower the worst case, so it is not used.
+- `npm run fixture:e2e -- --asr whisper` (draft): **all automated QA checks passed** (`proof/m4/whisper/quality-report-preview.md`). Every anchor resolved within **2 frames** of the run that used the synthesizer's exact timings.
+- Fixed on the way: whisper.cpp runs from its own folder, so a relative WAV path failed (now absolute); the fixture voice broke on multi-line scripts (now joined to one line).
+
 ### Visual inspection (by the agent, on actual frames)
 Inspected `proof/m4/contact-sheet.png` and the 300 px phone frames in `proof/m4/phone/` (hook, both sides of the cut, thumbnail, payoff):
 - Captions are readable at phone size, inside the safe area, and follow the spoken phrases. "held" is in amber italic.
@@ -149,7 +158,7 @@ Inspected `proof/m4/contact-sheet.png` and the 300 px phone frames in `proof/m4/
 - Found and fixed: the hook check had a weak fallback ("first clip starts ≤ frame 90"), which passed even though the actor was off-screen. The automatic OK now comes from the measured speech onset only. A late-speech/visual-hook case is listed for visual confirmation instead.
 
 ### Not verified / limitations (honest)
-- **Local Whisper has not run.** The adapter is written against `@remotion/install-whisper-cpp` 4.0.549 but is untested until the one-time download is approved (whisper.cpp 1.5.5 Windows binary from Remotion's mirror plus one model from Hugging Face: `base.en` 148 MB, `small.en` 488 MB, `medium.en` 1.53 GB, `large-v3-turbo` 1.62 GB).
+- **Whisper is verified on synthetic voices only.** Word boundaries inside continuous speech are placed, not measured (worst 190 ms seen). Gestures that must land exactly should anchor to a pause (`edge: "before"`) or to the first word after one; `timeline` warns otherwise. Natural ElevenLabs narration (breaths, soft onsets, pauses without punctuation) is still untested.
 - **No real narration yet.** The fixture voice (Windows David) is robotic and its word ends are derived (next word start, clipped at measured silences). Its timings come from the synthesizer, not from ASR. Real ElevenLabs narration with breaths and natural pauses is first tested at the first CONTINUE or with an owner sample.
 - Not listened to by the agent: the agent measured the audio but cannot hear it.
 - Voice-over-bed check is N/A: the mix is narration only (no music/ambience/SFX).

@@ -5,13 +5,13 @@
     "1-project": "DONE",
     "2-rig-motions-environments": "DONE",
     "3-visual-benchmark": "DONE (owner accepted limitations 2026-12-12)",
-    "4-audio-alignment-captions": "IMPLEMENTED (fixture-verified); local Whisper install + real narration QA pending",
+    "4-audio-alignment-captions": "IMPLEMENTED (fixture-verified with synthesizer timings and with local Whisper small.en); real narration QA pending",
     "5-start-continue-workflow": "NOT_STARTED"
   },
   "activeEpisode": null,
   "episodeStatus": null,
-  "lastVerifiedStage": "M4 fixture end-to-end: npm run check 46/46, npm run fixture:e2e -- --full all automated QA checks passed",
-  "lastSuccessfulCheck": "2026-12-12 npm run check + npm run fixture:e2e -- --full",
+  "lastVerifiedStage": "M4: npm run check 50/50; fixture:e2e --full (synthesizer timings) and fixture:e2e --asr whisper (draft) all automated QA checks passed",
+  "lastSuccessfulCheck": "2026-12-12 npm run check + npm run fixture:e2e -- --asr whisper",
   "evidence": {
     "report": "proof/bootstrap-report.md",
     "machine": "proof/benchmark/evidence.json",
@@ -23,14 +23,24 @@
       "qa": "proof/m4/quality-report.md",
       "machine": "proof/m4/evidence.json",
       "contactSheet": "proof/m4/contact-sheet.png",
-      "phoneFrames": "proof/m4/phone/"
+      "phoneFrames": "proof/m4/phone/",
+      "whisper": "proof/m4/whisper/"
     }
   },
-  "blocker": "Owner permission needed for the one-time local Whisper download (npm run whisper:install). Remotion free-licence eligibility still to be confirmed by owner.",
+  "blocker": "Remotion free-licence eligibility still to be confirmed by owner. Real narration not yet tested (needs an owner voice sample or the first episode).",
   "ownerVisualApproval": false,
   "ownerAcceptedBenchmarkLimitations": {
     "date": "2026-12-12",
     "scope": "Owner explicitly accepted the documented benchmark limitations (no agent playback, side-profile rig only, ellipse shadows, phone readability judged from downscaled frames) and asked to start M4. This is not a full visual approval; ENGINE_READY still requires M4–M5 and technical checks."
   },
-  "nextAction": "After owner approves the Whisper download: install, run align on an owner voice sample (or the first episode), then Milestone 5."
+  "nextAction": "Run align on an owner ElevenLabs voice sample (10–20 s + exact text) when provided; then Milestone 5 (animatic, single build/QA command, START/CONTINUE).",
+  "localTools": {
+    "whisper": {
+      "installed": "2026-12-12",
+      "ownerApproved": true,
+      "binary": ".cache/whisper/whisper.cpp/main.exe (whisper.cpp 1.5.5)",
+      "model": ".cache/whisper/models/ggml-small.en.bin",
+      "modelSha1": "db8a495a91d927739e50b3fc1cc4c6b8f6c2d022"
+    }
+  }
 }

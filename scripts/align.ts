@@ -1,10 +1,11 @@
-// npm run align -- <EP-xxx> [--asr whisper|fixture:<file.json>] [--model medium.en] [--min-match 0.95] [--dir <folder>] [--audio <file>]
+// npm run align -- <EP-xxx> [--asr whisper|fixture:<file.json>] [--model small.en] [--min-match 0.95] [--refine auto|on|off] [--dir <folder>] [--audio <file>]
 // Probe + decode the voice, transcribe with real word timings, reconcile with script.txt, build captions + SRT.
 // Stops (exit 1) when the transcript does not match the script well enough: no invented timings, ever.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { alignWords } from "../src/pipeline/align";
 import { CaptionOverride, buildCaptions, toSrt } from "../src/pipeline/captions";
+import { Refinement, refineTimings } from "../src/pipeline/refine";
 import { speechBounds } from "../src/pipeline/signal";
 import { scriptWords } from "../src/pipeline/text";
 import { transcribe } from "./lib/asr";
@@ -18,6 +19,8 @@ const main = async () => {
   const provider = typeof args.flags.asr === "string" ? args.flags.asr : "whisper";
   const model = typeof args.flags.model === "string" ? args.flags.model : undefined;
   const minMatch = Number(args.flags["min-match"] ?? 0.95);
+  const refineMode = typeof args.flags.refine === "string" ? args.flags.refine : "auto";
+  if (!["auto", "on", "off"].includes(refineMode)) fail("--refine must be auto, on or off");
   if (!fs.existsSync(p.script)) fail(`missing ${rel(p.script)}`);
   if (!fs.existsSync(p.audio)) fail(`voice file not found: ${p.audio}. Save the ElevenLabs export there, then run CONTINUE.`);
 
@@ -35,10 +38,18 @@ const main = async () => {
   const asr = await transcribe(provider, p.audio, p.build, model);
   const a = alignWords(sw, asr.words);
 
+  // Whisper knows the words but not the pauses: correct its timings with the measured signal (auto = real ASR only;
+  // fixture timings come from the synthesizer and are already exact).
+  let refinement: Refinement | null = null;
+  if (refineMode === "on" || (refineMode === "auto" && !asr.fixture)) {
+    refinement = refineTimings(a.words, pcm, 16000);
+    a.words = refinement.words;
+  }
+
   // The first word's start may include a breath: never let it start before the measured speech onset.
   const first = a.words.find((w) => w.startMs !== null);
   let onsetAdjustMs = 0;
-  if (first && first.startMs! < bounds!.startMs && bounds!.startMs < first.endMs!) {
+  if (!refinement && first && first.startMs! < bounds!.startMs && bounds!.startMs < first.endMs!) {
     onsetAdjustMs = bounds!.startMs - first.startMs!;
     first.startMs = bounds!.startMs;
   }
@@ -50,6 +61,7 @@ const main = async () => {
   if (a.matchRatio < minMatch) problems.push(`transcript matches ${(a.matchRatio * 100).toFixed(1)}% of script words (< ${(minMatch * 100).toFixed(0)}%)`);
   if (a.counts.extra > Math.max(1, Math.round(sw.length * 0.05))) problems.push(`${a.counts.extra} extra spoken words not in the script`);
   problems.push(...caps.errors);
+  if (refinement?.inSilence.length) problems.push(`words still inside a measured pause after timing correction: ${refinement.inSilence.map((w) => w.text).join(", ")}`);
 
   const alignment = {
     episode: p.id,
@@ -65,6 +77,9 @@ const main = async () => {
     minMatch,
     counts: a.counts,
     onsetAdjustMs,
+    timingCorrection: refinement
+      ? { method: "signal pauses + ASR/letter placement (src/pipeline/refine.ts)", speech: refinement.speech, pauses: refinement.pauses, moved: refinement.moved, totalCost: refinement.totalCost }
+      : null,
     words: a.words,
     extra: a.extra,
     asrWords: asr.words,
@@ -99,9 +114,15 @@ const main = async () => {
     `- Audio: \`${rel(p.audio)}\`, ${probe.codec}, ${(probe.durationMs / 1000).toFixed(3)} s; decoded ${decodedMs} ms; speech ${bounds!.startMs}–${bounds!.endMs} ms`,
     `- Script SHA-256 \`${hashes.scriptSha256.slice(0, 12)}…\`, audio SHA-256 \`${hashes.audioSha256!.slice(0, 12)}…\``,
     `- Match: **${(a.matchRatio * 100).toFixed(1)}%** of ${sw.length} script words (threshold ${(minMatch * 100).toFixed(0)}%); substituted ${a.counts.substituted}, missing ${a.counts.missing}, extra ${a.counts.extra}`,
+    refinement
+      ? `- Timing correction: ${refinement.pauses.length} measured pauses (${refinement.pauses.filter((x) => x.afterText).length} placed after a word), ${refinement.moved.length} words moved > 1 frame from the raw ASR times. Pause and speech edges are measured; edges inside continuous speech are placed (±~200 ms).`
+      : "- Timing correction: off (timings used as given).",
     onsetAdjustMs ? `- First word start moved ${onsetAdjustMs} ms later to the measured speech onset (breath excluded).` : "- First word start agrees with the measured speech onset.",
     `- Captions: ${caps.captions.length} cues${override ? " (with captions.override.json)" : ""}; unheard words get no time.`,
     "",
+    refinement && refinement.pauses.length
+      ? "## Pauses (measured)\n\n| pause | after word |\n|---|---|\n" + refinement.pauses.map((x) => `| ${x.startMs}–${x.endMs} ms | ${x.afterText ?? "(inside speech, ignored)"} |`).join("\n") + "\n"
+      : "",
     flagged.length ? "## Words to check\n\n| # | script | status | heard |\n|---|---|---|---|\n" + flagged.map((w) => `| ${w.i} | ${w.text} | ${w.status} | ${w.heard ?? ""} |`).join("\n") : "All script words matched.",
     a.extra.length ? `\n## Extra words heard (not in script)\n\n${a.extra.map((x) => `- "${x.text}" at ${x.startMs} ms`).join("\n")}` : "",
     "",

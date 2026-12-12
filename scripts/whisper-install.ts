@@ -1,4 +1,4 @@
-// npm run whisper:install -- [--model medium.en]
+// npm run whisper:install -- [--model small.en]
 // ONE-TIME NETWORK DOWNLOAD (owner permission required): whisper.cpp 1.5.5 Windows binary + one ggml model,
 // into .cache/whisper/ (gitignored). After this, transcription runs fully offline.
 import { DEFAULT_WHISPER_MODEL, WHISPER_DIR, installWhisper, whisperStatus } from "./lib/asr";

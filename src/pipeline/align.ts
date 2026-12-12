@@ -22,6 +22,8 @@ export interface AlignedWord {
   endMs: number | null;
   /** What the ASR heard in this slot (substituted words only, or merged tokens). */
   heard?: string;
+  /** After signal refinement: whether each edge sits on a measured pause/speech edge or inside continuous speech. */
+  edges?: { start: "pause" | "inner"; end: "pause" | "inner" };
 }
 
 export interface Alignment {
