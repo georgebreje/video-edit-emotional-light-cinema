@@ -1,0 +1,232 @@
+{
+  "note": "FIXTURE voice (Windows System.Speech, offline). Engine test only, never narration.",
+  "final": {
+    "file": "out/fixture/EP-FIXTURE/final.mp4 (gitignored, regenerate with npm run fixture:e2e -- --full)",
+    "sha256": "5003c1ee59bd38e3bf0edb01519a2905f13985db795de374c225a5fbdd833c8a",
+    "renderSeconds": 129.358
+  },
+  "automated": "PASS",
+  "checks": [
+    {
+      "id": "schemas valid (timeline, captions)",
+      "status": "OK",
+      "measured": "valid",
+      "threshold": "0 errors"
+    },
+    {
+      "id": "film.json structure (shots tile, refs resolve, captions ordered ≤2 lines)",
+      "status": "OK",
+      "measured": "valid",
+      "threshold": "0 errors"
+    },
+    {
+      "id": "inputs not stale (script/audio/alignment hashes)",
+      "status": "OK",
+      "measured": "hashes match",
+      "threshold": "match"
+    },
+    {
+      "id": "timeline uses real alignment (not estimated)",
+      "status": "OK",
+      "measured": "false",
+      "threshold": "false"
+    },
+    {
+      "id": "voice source",
+      "status": "INFO",
+      "measured": "FIXTURE (FIXTURE System.Speech SpeakProgress (synthesizer word starts; ends derived)); engine test only, never READY",
+      "threshold": "—"
+    },
+    {
+      "id": "video codec h264 yuv420p",
+      "status": "OK",
+      "measured": "h264 yuv420p",
+      "threshold": "h264 yuv420p"
+    },
+    {
+      "id": "resolution 1080×1920",
+      "status": "OK",
+      "measured": "1080×1920",
+      "threshold": "1080×1920"
+    },
+    {
+      "id": "frame rate 30/1",
+      "status": "OK",
+      "measured": "30/1",
+      "threshold": "30/1"
+    },
+    {
+      "id": "frame count = timeline",
+      "status": "OK",
+      "measured": "423",
+      "threshold": "423"
+    },
+    {
+      "id": "duration within 1 frame + codec tolerance",
+      "status": "OK",
+      "measured": "14.100 s",
+      "threshold": "14.100 s ± 0.100"
+    },
+    {
+      "id": "AAC audio track present",
+      "status": "OK",
+      "measured": "aac",
+      "threshold": "aac"
+    },
+    {
+      "id": "audio not silent",
+      "status": "OK",
+      "measured": "peak -7.4 dBFS",
+      "threshold": "> -30 dBFS"
+    },
+    {
+      "id": "integrated loudness",
+      "status": "OK",
+      "measured": "-16.0 LUFS",
+      "threshold": "-16 ± 1 LUFS"
+    },
+    {
+      "id": "true peak",
+      "status": "OK",
+      "measured": "-3.4 dBTP",
+      "threshold": "≤ -1.0 dBTP"
+    },
+    {
+      "id": "loudness range",
+      "status": "INFO",
+      "measured": "2.3 LU",
+      "threshold": "—"
+    },
+    {
+      "id": "voice sync by cross-correlation (max offset)",
+      "status": "OK",
+      "measured": "0 ms over 3 windows [0.18s:0, 4.18s:0, 8.18s:0]",
+      "threshold": "≤ 33 ms"
+    },
+    {
+      "id": "correlation strength (packaged audio is the source voice)",
+      "status": "OK",
+      "measured": "0.67",
+      "threshold": "≥ 0.50"
+    },
+    {
+      "id": "voice over bed",
+      "status": "INFO",
+      "measured": "N/A: the mix is narration only (no music, ambience or SFX)",
+      "threshold": "—"
+    },
+    {
+      "id": "final hold is silent (no speech after the audio ends)",
+      "status": "OK",
+      "measured": "-240.0 dBFS",
+      "threshold": "< -50 dBFS"
+    },
+    {
+      "id": "intelligibility (transcript vs script)",
+      "status": "OK",
+      "measured": "100.0%",
+      "threshold": "≥ 95%"
+    },
+    {
+      "id": "hook: first word within 3 s (measured from the signal)",
+      "status": "OK",
+      "measured": "speech onset 180 ms",
+      "threshold": "≤ 3000 ms"
+    },
+    {
+      "id": "no caption ends on a weak word",
+      "status": "OK",
+      "measured": "none",
+      "threshold": "none"
+    },
+    {
+      "id": "caption lines ≤ max characters",
+      "status": "OK",
+      "measured": "0 long lines",
+      "threshold": "≤ 28 chars"
+    },
+    {
+      "id": "caption cues ordered, non-overlapping, inside the film",
+      "status": "OK",
+      "measured": "6 cues",
+      "threshold": "ordered"
+    },
+    {
+      "id": "SRT matches caption cues",
+      "status": "OK",
+      "measured": "6 SRT cues",
+      "threshold": "6"
+    },
+    {
+      "id": "no placeholder/debug text in captions",
+      "status": "OK",
+      "measured": "none",
+      "threshold": "none"
+    },
+    {
+      "id": "captions say exactly the script words",
+      "status": "OK",
+      "measured": "26 words",
+      "threshold": "26 script words"
+    },
+    {
+      "id": "caption block inside safe area",
+      "status": "OK",
+      "measured": "top 300px, bottom ≈ 438px",
+      "threshold": "y 220..1500"
+    },
+    {
+      "id": "no flashes/pops outside planned cuts",
+      "status": "OK",
+      "measured": "max 27.15 @155",
+      "threshold": "luma diff ≤ 8 except at cuts"
+    },
+    {
+      "id": "longest still run",
+      "status": "INFO",
+      "measured": "13 frames",
+      "threshold": "—"
+    },
+    {
+      "id": "thumbnail is a 1080×1920 still of the film",
+      "status": "OK",
+      "measured": "1080×1920 @frame 358",
+      "threshold": "1080×1920"
+    },
+    {
+      "id": "phone-size frames (300 px) for visual review",
+      "status": "INFO",
+      "measured": "5 in out/fixture/EP-FIXTURE/qa/phone",
+      "threshold": "—"
+    }
+  ],
+  "syncWindows": [
+    {
+      "at": 0.18,
+      "lagMs": 0,
+      "score": 0.82
+    },
+    {
+      "at": 4.18,
+      "lagMs": 0,
+      "score": 0.67
+    },
+    {
+      "at": 8.18,
+      "lagMs": 0,
+      "score": 0.71
+    }
+  ],
+  "loudness": {
+    "integratedLufs": -16,
+    "lra": 2.3,
+    "truePeakDbtp": -3.4
+  },
+  "loudnormTrimDb": "0.80",
+  "frameDiff": {
+    "mean": 0.55105499953827,
+    "max": 27.1543,
+    "maxAt": 155,
+    "longestStill": 13
+  }
+}

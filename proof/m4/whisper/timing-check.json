@@ -1,0 +1,225 @@
+{
+  "note": "word starts vs System.Speech synthesizer word starts (ground truth)",
+  "all": {
+    "median": 50,
+    "max": 90
+  },
+  "pauseEdges": {
+    "median": 55,
+    "max": 60
+  },
+  "innerEdges": {
+    "median": 50,
+    "max": 90
+  },
+  "words": [
+    {
+      "i": 0,
+      "text": "He",
+      "edge": "pause",
+      "startMs": 180,
+      "truthStartMs": 120,
+      "errorMs": 60
+    },
+    {
+      "i": 1,
+      "text": "came",
+      "edge": "inner",
+      "startMs": 330,
+      "truthStartMs": 285,
+      "errorMs": 45
+    },
+    {
+      "i": 2,
+      "text": "home",
+      "edge": "inner",
+      "startMs": 600,
+      "truthStartMs": 645,
+      "errorMs": -45
+    },
+    {
+      "i": 3,
+      "text": "late.",
+      "edge": "inner",
+      "startMs": 1050,
+      "truthStartMs": 980,
+      "errorMs": 70
+    },
+    {
+      "i": 4,
+      "text": "The",
+      "edge": "pause",
+      "startMs": 2470,
+      "truthStartMs": 2450,
+      "errorMs": 20
+    },
+    {
+      "i": 5,
+      "text": "porch",
+      "edge": "inner",
+      "startMs": 2620,
+      "truthStartMs": 2580,
+      "errorMs": 40
+    },
+    {
+      "i": 6,
+      "text": "light",
+      "edge": "inner",
+      "startMs": 2990,
+      "truthStartMs": 3000,
+      "errorMs": -10
+    },
+    {
+      "i": 7,
+      "text": "was",
+      "edge": "inner",
+      "startMs": 3340,
+      "truthStartMs": 3290,
+      "errorMs": 50
+    },
+    {
+      "i": 8,
+      "text": "still",
+      "edge": "inner",
+      "startMs": 3550,
+      "truthStartMs": 3500,
+      "errorMs": 50
+    },
+    {
+      "i": 9,
+      "text": "on.",
+      "edge": "inner",
+      "startMs": 3910,
+      "truthStartMs": 3830,
+      "errorMs": 80
+    },
+    {
+      "i": 10,
+      "text": "Inside,",
+      "edge": "pause",
+      "startMs": 5300,
+      "truthStartMs": 5285,
+      "errorMs": 15
+    },
+    {
+      "i": 11,
+      "text": "he",
+      "edge": "pause",
+      "startMs": 6540,
+      "truthStartMs": 6485,
+      "errorMs": 55
+    },
+    {
+      "i": 12,
+      "text": "set",
+      "edge": "inner",
+      "startMs": 6650,
+      "truthStartMs": 6655,
+      "errorMs": -5
+    },
+    {
+      "i": 13,
+      "text": "the",
+      "edge": "inner",
+      "startMs": 6910,
+      "truthStartMs": 6980,
+      "errorMs": -70
+    },
+    {
+      "i": 14,
+      "text": "bag",
+      "edge": "inner",
+      "startMs": 7180,
+      "truthStartMs": 7090,
+      "errorMs": 90
+    },
+    {
+      "i": 15,
+      "text": "down",
+      "edge": "inner",
+      "startMs": 7450,
+      "truthStartMs": 7475,
+      "errorMs": -25
+    },
+    {
+      "i": 16,
+      "text": "and",
+      "edge": "inner",
+      "startMs": 7810,
+      "truthStartMs": 7810,
+      "errorMs": 0
+    },
+    {
+      "i": 17,
+      "text": "knelt.",
+      "edge": "inner",
+      "startMs": 8030,
+      "truthStartMs": 8005,
+      "errorMs": 25
+    },
+    {
+      "i": 18,
+      "text": "His",
+      "edge": "pause",
+      "startMs": 9650,
+      "truthStartMs": 9595,
+      "errorMs": 55
+    },
+    {
+      "i": 19,
+      "text": "son",
+      "edge": "inner",
+      "startMs": 9880,
+      "truthStartMs": 9795,
+      "errorMs": 85
+    },
+    {
+      "i": 20,
+      "text": "ran",
+      "edge": "inner",
+      "startMs": 10180,
+      "truthStartMs": 10120,
+      "errorMs": 60
+    },
+    {
+      "i": 21,
+      "text": "to",
+      "edge": "inner",
+      "startMs": 10350,
+      "truthStartMs": 10405,
+      "errorMs": -55
+    },
+    {
+      "i": 22,
+      "text": "him,",
+      "edge": "inner",
+      "startMs": 10510,
+      "truthStartMs": 10590,
+      "errorMs": -80
+    },
+    {
+      "i": 23,
+      "text": "and",
+      "edge": "pause",
+      "startMs": 11450,
+      "truthStartMs": 11425,
+      "errorMs": 25
+    },
+    {
+      "i": 24,
+      "text": "held",
+      "edge": "inner",
+      "startMs": 11590,
+      "truthStartMs": 11610,
+      "errorMs": -20
+    },
+    {
+      "i": 25,
+      "text": "on.",
+      "edge": "inner",
+      "startMs": 11920,
+      "truthStartMs": 11940,
+      "errorMs": -20
+    }
+  ]
+}

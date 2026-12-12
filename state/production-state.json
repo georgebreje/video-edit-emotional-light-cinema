@@ -1,24 +1,46 @@
 {
   "engineStatus": "BOOTSTRAPPING",
-  "bootstrapMilestone": 3,
+  "bootstrapMilestone": 4,
   "bootstrapMilestones": {
     "1-project": "DONE",
     "2-rig-motions-environments": "DONE",
-    "3-visual-benchmark": "REVIEW_REQUIRED",
-    "4-audio-alignment-captions": "NOT_STARTED",
+    "3-visual-benchmark": "DONE (owner accepted limitations 2026-12-12)",
+    "4-audio-alignment-captions": "IMPLEMENTED (fixture-verified with synthesizer timings and with local Whisper small.en); real narration QA pending",
     "5-start-continue-workflow": "NOT_STARTED"
   },
   "activeEpisode": null,
   "episodeStatus": null,
-  "lastVerifiedStage": "M3 benchmark render: 20/20 tests, all ffprobe checks pass, deterministic (3 identical renders), agent frame inspection done",
-  "lastSuccessfulCheck": "2026-12-10 npm run check + npm run render:benchmark",
+  "lastVerifiedStage": "M4: npm run check 50/50; fixture:e2e --full (synthesizer timings) and fixture:e2e --asr whisper (draft) all automated QA checks passed",
+  "lastSuccessfulCheck": "2026-12-12 npm run check + npm run fixture:e2e -- --asr whisper",
   "evidence": {
     "report": "proof/bootstrap-report.md",
     "machine": "proof/benchmark/evidence.json",
     "master": "proof/benchmark/benchmark-1080x1920.SILENT-FIXTURE.mp4",
     "masterSha256": "e8f00b404b5f067e635acc488cf90ca769383f396d4f9d55c0045a0dd0aeb779",
-    "contactSheet": "proof/benchmark/contact-sheet.png"
+    "contactSheet": "proof/benchmark/contact-sheet.png",
+    "m4": {
+      "report": "proof/bootstrap-report.md#milestone-4",
+      "qa": "proof/m4/quality-report.md",
+      "machine": "proof/m4/evidence.json",
+      "contactSheet": "proof/m4/contact-sheet.png",
+      "phoneFrames": "proof/m4/phone/",
+      "whisper": "proof/m4/whisper/"
+    }
   },
-  "blocker": "Owner visual review of the benchmark MP4 (style + motion playback). Owner to confirm Remotion free-licence eligibility.",
-  "ownerVisualApproval": false
+  "blocker": "Remotion free-licence eligibility still to be confirmed by owner. Real narration not yet tested (needs an owner voice sample or the first episode).",
+  "ownerVisualApproval": false,
+  "ownerAcceptedBenchmarkLimitations": {
+    "date": "2026-12-12",
+    "scope": "Owner explicitly accepted the documented benchmark limitations (no agent playback, side-profile rig only, ellipse shadows, phone readability judged from downscaled frames) and asked to start M4. This is not a full visual approval; ENGINE_READY still requires M4–M5 and technical checks."
+  },
+  "nextAction": "Run align on an owner ElevenLabs voice sample (10–20 s + exact text) when provided; then Milestone 5 (animatic, single build/QA command, START/CONTINUE).",
+  "localTools": {
+    "whisper": {
+      "installed": "2026-12-12",
+      "ownerApproved": true,
+      "binary": ".cache/whisper/whisper.cpp/main.exe (whisper.cpp 1.5.5)",
+      "model": ".cache/whisper/models/ggml-small.en.bin",
+      "modelSha1": "db8a495a91d927739e50b3fc1cc4c6b8f6c2d022"
+    }
+  }
 }

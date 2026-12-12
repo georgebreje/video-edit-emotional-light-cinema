@@ -1,0 +1,81 @@
+{
+  "fps": 30,
+  "durationFrames": 423,
+  "audioDurationMs": 13280,
+  "finalHoldMs": 800,
+  "estimated": false,
+  "scriptSha256": "416161d48f8051e522e4f6a7cb15777972e1cecc9f0f61dddb15bcef3cbd7c1e",
+  "audioSha256": "3aed318f9179286fabce26fa8c859db62a4f091af4cf6facdf6ed898e80fc2aa",
+  "alignmentSha256": "f216814f59efc87f33e97dd73231d50bbb78db4c9beaa58712d980051fa386d3",
+  "thumbnailFrame": 358,
+  "scenes": [
+    {
+      "beatId": "A-porch",
+      "startFrame": 0,
+      "endFrame": 155
+    },
+    {
+      "beatId": "B-living-room",
+      "startFrame": 155,
+      "endFrame": 423
+    }
+  ],
+  "anchors": [
+    {
+      "path": "shots[0].actors[0].clips[2].start",
+      "anchor": "porch",
+      "word": "porch",
+      "ms": 2670,
+      "frame": 80
+    },
+    {
+      "path": "shots[0].doors.front[0].frame",
+      "anchor": "porch light",
+      "word": "light",
+      "ms": 3140,
+      "frame": 94
+    },
+    {
+      "path": "shots[1].start",
+      "anchor": "Inside",
+      "word": "Inside,",
+      "ms": 5158,
+      "frame": 155
+    },
+    {
+      "path": "shots[1].actors[1].clips[2].start",
+      "anchor": "the bag",
+      "word": "bag",
+      "ms": 7390,
+      "frame": 222
+    },
+    {
+      "path": "shots[1].actors[1].clips[6].start",
+      "anchor": "and held",
+      "word": "and",
+      "ms": 11455,
+      "frame": 344
+    },
+    {
+      "path": "shots[1].actors[2].clips[2].start",
+      "anchor": "held",
+      "word": "held",
+      "ms": 11610,
+      "frame": 348
+    },
+    {
+      "path": "shots[1].doors.hall[0].frame",
+      "anchor": "His son",
+      "word": "His",
+      "ms": 9665,
+      "frame": 290
+    },
+    {
+      "path": "thumbnail",
+      "anchor": "held",
+      "word": "held",
+      "ms": 11920,
+      "frame": 358
+    }
+  ]
+}

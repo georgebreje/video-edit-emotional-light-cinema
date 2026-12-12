@@ -1,13 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Episode captions (real word timings from alignment)",
   "type": "object",
   "required": [
     "audioSha256",
     "scriptSha256",
     "provider",
+    "fixture",
+    "estimated",
     "words",
-    "cues"
+    "cues",
+    "unmatched",
+    "alignmentSha256"
   ],
+  "additionalProperties": false,
   "properties": {
     "audioSha256": {
       "type": "string",
@@ -17,19 +23,124 @@
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
     },
+    "alignmentSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of alignment.json these captions were built from."
+    },
     "provider": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
+    },
+    "fixture": {
+      "type": "boolean",
+      "description": "True when timings come from a fixture voice (engine tests only)."
+    },
+    "estimated": {
+      "type": "boolean",
+      "description": "True for animatic estimates; never allowed in a final render."
     },
     "words": {
+      "description": "Script words that were heard, with their real times.",
       "type": "array",
       "items": {
-        "$ref": "#/$defs/timedText"
+        "allOf": [
+          {
+            "$ref": "#/$defs/timedText"
+          },
+          {
+            "type": "object",
+            "required": [
+              "i",
+              "status"
+            ],
+            "properties": {
+              "i": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "match",
+                  "substituted"
+                ]
+              },
+              "heard": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "unmatched": {
+      "description": "Script words not heard in the audio (no time is invented for them).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "i",
+          "text"
+        ],
+        "properties": {
+          "i": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string"
+          }
+        }
       }
     },
     "cues": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/timedText"
+        "allOf": [
+          {
+            "$ref": "#/$defs/timedText"
+          },
+          {
+            "type": "object",
+            "required": [
+              "lines",
+              "words"
+            ],
+            "properties": {
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "lines": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "emphasis": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     }
   },
