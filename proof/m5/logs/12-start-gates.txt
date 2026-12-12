@@ -1,0 +1,9 @@
+--- npm run episode:start (engine not ENGINE_READY)
+ERROR engine is BOOTSTRAPPING, not ENGINE_READY: finish BOOTSTRAP first (next: Run align on an owner ElevenLabs voice sample (10–20 s + exact text) when provided; then Milestone 5 (animatic, single build/QA command, START/CONTINUE).)
+exit 1
+--- npm run episode:await-voice on a DRAFT folder with script + template only
+EP-ANIMATIC-DEMO is not ready for the voice (3 problems):
+ERROR missing out/m5-proof/EP-ANIMATIC-DEMO/idea.md
+ERROR missing out/m5-proof/EP-ANIMATIC-DEMO/storyboard.json
+ERROR state/concept-registry.json has no entry for EP-ANIMATIC-DEMO; add the chosen concept before the script (WORKFLOW.md A1)
+exit 1

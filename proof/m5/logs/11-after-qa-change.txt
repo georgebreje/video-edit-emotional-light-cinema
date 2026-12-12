@@ -1,0 +1,51 @@
+CONTINUE EP-FIXTURE (final 1080×1920)
+> voice
+voice: out/fixture/EP-FIXTURE/voiceover.FIXTURE.wav, 13.28 s
+> validate
+  OK   film.template.json anchors are all script phrases
+INPUTS VALID
+= align: fresh, skipped
+= timeline: fresh, skipped
+= mix: fresh, skipped
+> typecheck
+= render: fresh, skipped
+> qa
+  OK   schemas valid (timeline, captions): valid (0 errors)
+  OK   film.json structure (shots tile, refs resolve, captions ordered ≤2 lines): valid (0 errors)
+  OK   inputs not stale (script/audio/alignment hashes): hashes match (match)
+  OK   timeline uses real alignment (not estimated): timeline false, film false (false)
+  INFO voice source: FIXTURE (FIXTURE System.Speech SpeakProgress (synthesizer word starts; ends derived)); engine test only, never READY (—)
+  OK   video codec h264 yuv420p: h264 yuv420p (h264 yuv420p)
+  OK   resolution 1080×1920: 1080×1920 (1080×1920)
+  OK   frame rate 30/1: 30/1 (30/1)
+  OK   frame count = timeline: 423 (423)
+  OK   duration within 1 frame + codec tolerance: 14.100 s (14.100 s ± 0.100)
+  OK   AAC audio track present: aac (aac)
+  OK   audio not silent: peak -7.4 dBFS (> -30 dBFS)
+  OK   integrated loudness: -16.0 LUFS (-16 ± 1 LUFS)
+  OK   true peak: -3.4 dBTP (≤ -1.0 dBTP)
+  INFO loudness range: 2.3 LU (—)
+  OK   voice sync by cross-correlation (max offset): 0 ms over 3 windows [0.18s:0, 4.18s:0, 8.18s:0] (≤ 33 ms)
+  OK   correlation strength (packaged audio is the source voice): 0.67 (≥ 0.50)
+  INFO voice over bed: N/A: the mix is narration only (no music, ambience or SFX) (—)
+  OK   final hold is silent (no speech after the audio ends): -240.0 dBFS (< -50 dBFS)
+  OK   intelligibility (transcript vs script): 100.0% (≥ 95%)
+  INFO script words not matched in the voice (captions still show them): none (listed for review)
+  OK   hook: first word within 3 s (measured from the signal): speech onset 180 ms (≤ 3000 ms)
+  OK   no caption ends on a weak word: none (none)
+  OK   caption lines ≤ max characters: 0 long lines (≤ 28 chars)
+  OK   caption cues ordered, non-overlapping, inside the film: 6 cues (ordered)
+  OK   SRT matches caption cues: 6 SRT cues (6)
+  OK   no placeholder/debug text in captions: none (none)
+  OK   captions say exactly the script words: 26 words (26 script words)
+  OK   caption block inside safe area: top 300px, bottom ≈ 438px (y 220..1500)
+  OK   no flashes/pops outside planned cuts: max 27.15 @155 (luma diff ≤ 8 except at cuts)
+  INFO longest still run: 13 frames (—)
+  OK   thumbnail is a 1080×1920 still of the film: 1080×1920 @frame 358 (1080×1920)
+  INFO phone-size frames (300 px) for visual review: 5 in out/fixture/EP-FIXTURE/qa/phone (—)
+ALL AUTOMATED CHECKS PASSED (visual + listening review still pending)
+> package
+package: all deliverables present (FIXTURE: media only)
+
+EP-FIXTURE: REVIEW_REQUIRED (ran voice, validate, typecheck, qa, package; skipped align, timeline, mix, render)
+next: FIXTURE voice: engine test only; never READY

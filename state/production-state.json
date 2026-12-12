@@ -1,17 +1,17 @@
 {
-  "engineStatus": "BOOTSTRAPPING",
-  "bootstrapMilestone": 4,
+  "engineStatus": "REVIEW_REQUIRED",
+  "bootstrapMilestone": 5,
   "bootstrapMilestones": {
     "1-project": "DONE",
     "2-rig-motions-environments": "DONE",
     "3-visual-benchmark": "DONE (owner accepted limitations 2026-12-12)",
     "4-audio-alignment-captions": "IMPLEMENTED (fixture-verified with synthesizer timings and with local Whisper small.en); real narration QA pending",
-    "5-start-continue-workflow": "NOT_STARTED"
+    "5-start-continue-workflow": "IMPLEMENTED (resumable START/CONTINUE helpers, one build command, animatic; verified on the FIXTURE voice and test folders; START gates exercised; no production episode yet)"
   },
   "activeEpisode": null,
   "episodeStatus": null,
-  "lastVerifiedStage": "M4: npm run check 50/50; fixture:e2e --full (synthesizer timings) and fixture:e2e --asr whisper (draft) all automated QA checks passed",
-  "lastSuccessfulCheck": "2026-12-12 npm run check + npm run fixture:e2e -- --asr whisper",
+  "lastVerifiedStage": "M5: npm run check 69/69; npm run fixture:e2e (preview) and -- --full through npm run build: all automated QA checks passed; repeated CONTINUE skipped every stage (final SHA-256 unchanged); missing voice, script revision and voice mismatch stop as designed",
+  "lastSuccessfulCheck": "2026-12-12 npm run check + npm run fixture:e2e -- --full (via npm run build)",
   "evidence": {
     "report": "proof/bootstrap-report.md",
     "machine": "proof/benchmark/evidence.json",
@@ -25,15 +25,23 @@
       "contactSheet": "proof/m4/contact-sheet.png",
       "phoneFrames": "proof/m4/phone/",
       "whisper": "proof/m4/whisper/"
+    },
+    "m5": {
+      "report": "proof/bootstrap-report.md#milestone-5",
+      "logs": "proof/m5/logs/",
+      "fixtureManifest": "proof/m5/fixture-manifest.json",
+      "reviseManifest": "proof/m5/revise-manifest.json",
+      "animaticFrame": "proof/m5/animatic-f0120.png",
+      "animaticContactSheet": "proof/m5/contact-sheet.ANIMATIC-ESTIMATED.png"
     }
   },
-  "blocker": "Remotion free-licence eligibility still to be confirmed by owner. Real narration not yet tested (needs an owner voice sample or the first episode).",
+  "blocker": "Owner visual approval of the benchmark is still required for ENGINE_READY (limitations were accepted, not approved). Real narration QA stays pending until the first CONTINUE (disclosed, allowed by BOOTSTRAP M5).",
   "ownerVisualApproval": false,
   "ownerAcceptedBenchmarkLimitations": {
     "date": "2026-12-12",
     "scope": "Owner explicitly accepted the documented benchmark limitations (no agent playback, side-profile rig only, ellipse shadows, phone readability judged from downscaled frames) and asked to start M4. This is not a full visual approval; ENGINE_READY still requires M4–M5 and technical checks."
   },
-  "nextAction": "Run align on an owner ElevenLabs voice sample (10–20 s + exact text) when provided; then Milestone 5 (animatic, single build/QA command, START/CONTINUE).",
+  "nextAction": "Owner: watch proof/benchmark/benchmark-1080x1920.SILENT-FIXTURE.mp4 and give (or refuse) visual approval. On approval the engine becomes ENGINE_READY and START creates EP-001 (npm run episode:start).",
   "localTools": {
     "whisper": {
       "installed": "2026-12-12",
@@ -42,5 +50,16 @@
       "model": ".cache/whisper/models/ggml-small.en.bin",
       "modelSha1": "db8a495a91d927739e50b3fc1cc4c6b8f6c2d022"
     }
-  }
+  },
+  "ownerDecisions": {
+    "remotionLicence": {
+      "date": "2026-12-12",
+      "decision": "Owner confirmed eligibility for the free Remotion licence."
+    },
+    "noveltySettingReuse": {
+      "date": "2026-12-12",
+      "decision": "Benchmark and example registry entries do not count for the setting rule; FrontDoor and LivingRoom may be reused (WORKFLOW.md A1). Device, hook, perspective and ending rules unchanged."
+    }
+  },
+  "episodes": []
 }

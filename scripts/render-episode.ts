@@ -5,12 +5,12 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { bundle } from "@remotion/bundler";
-import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { Timeline } from "../src/pipeline/film";
 import { FilmSpec } from "../src/scene/spec";
 import { validateFilm } from "../src/scene/validate";
 import { muxNarration, normalizeNarration } from "./lib/audio";
+import { freshMix, mixPaths, writeMix } from "./lib/mix";
+import { prepareFilm, renderFrame, renderSilent } from "./lib/render";
 import { episodePaths, fail, parseArgs, readJson, rel, staleness, writeJson } from "./lib/episode";
 import { sha256File } from "./lib/media";
 
@@ -21,7 +21,7 @@ const main = async () => {
   const timeline = readJson<Timeline>(p.timeline);
   const film = readJson<FilmSpec>(p.film);
   const errs: string[] = [];
-  if (timeline.estimated) errs.push("timeline.json is estimated (animatic); final/preview renders need real alignment");
+  if (timeline.estimated || film.estimated) errs.push("timeline/film is estimated (animatic); final/preview renders need real alignment");
   errs.push(...staleness(p, timeline, "timeline.json"));
   const alignSha = crypto.createHash("sha256").update(fs.readFileSync(p.alignment)).digest("hex");
   if (timeline.alignmentSha256 !== alignSha) errs.push("timeline.json was built from a different alignment.json; re-run timeline");
@@ -31,7 +31,7 @@ const main = async () => {
 
   fs.mkdirSync(p.build, { recursive: true });
   const silent = path.join(p.build, draft ? "preview.silent.mp4" : "final.silent.mp4");
-  const narration = path.join(p.build, "narration.norm.wav");
+  const narration = mixPaths(p).narration;
   const out = draft ? p.preview : p.final;
   if (!draft && fs.existsSync(out)) {
     // Never overwrite a delivered version without keeping it.
@@ -44,32 +44,17 @@ const main = async () => {
   }
 
   const t0 = Date.now();
-  const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-  const inputProps = { film: film as unknown as Record<string, unknown> };
-  const composition = await selectComposition({ serveUrl, id: "Episode", inputProps });
-  let last = -10;
-  await renderMedia({
-    serveUrl,
-    composition,
-    inputProps,
-    codec: "h264",
-    pixelFormat: "yuv420p",
-    crf: 18,
-    imageFormat: "png",
-    scale: draft ? 0.5 : 1,
-    outputLocation: silent,
-    overwrite: true,
-    muted: true,
-    onProgress: ({ progress }) => {
-      const pct = Math.floor(progress * 100);
-      if (pct >= last + 10) { last = pct; console.log(`[render${draft ? " draft" : ""}] ${pct}%`); }
-    },
-  });
-  const loudnorm = normalizeNarration(p.audio, narration);
+  const f = await prepareFilm(film);
+  await renderSilent(f, silent, draft ? 0.5 : 1, draft ? "render draft" : "render");
+  // The mix stage (npm run mix) normally made the narration already; re-make it only if the voice changed since.
+  let mix = freshMix(p);
+  if (!mix) {
+    writeMix(p, normalizeNarration(p.audio, narration));
+    mix = freshMix(p)!;
+  } else console.log(`reusing ${rel(narration)} (mix.json matches the voice file)`);
+  const loudnorm = mix.loudnormPass1;
   muxNarration(silent, narration, out);
-  if (!draft) {
-    await renderStill({ serveUrl, composition, inputProps, frame: timeline.thumbnailFrame, output: p.thumbnail, imageFormat: "png", overwrite: true });
-  }
+  if (!draft) await renderFrame(f, timeline.thumbnailFrame, p.thumbnail);
   const record = {
     output: rel(out),
     sha256: sha256File(out),

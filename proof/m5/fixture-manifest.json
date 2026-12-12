@@ -1,0 +1,182 @@
+{
+  "id": "EP-FIXTURE",
+  "title": null,
+  "topic": null,
+  "status": "REVIEW_REQUIRED",
+  "createdAt": "2026-12-12T19:34:03.176Z",
+  "updatedAt": "2026-12-12T19:44:20.763Z",
+  "fixture": true,
+  "scriptSha256": null,
+  "audioSha256": "3aed318f9179286fabce26fa8c859db62a4f091af4cf6facdf6ed898e80fc2aa",
+  "audioDurationMs": 13280,
+  "alignmentProvider": "FIXTURE System.Speech SpeakProgress (synthesizer word starts; ends derived)",
+  "fps": 30,
+  "version": 1,
+  "lastSuccessfulStage": "package",
+  "blocker": null,
+  "nextAction": "FIXTURE voice: engine test only; never READY",
+  "outputs": {
+    "final.mp4": "out/fixture/EP-FIXTURE/final.mp4",
+    "thumbnail.png": "out/fixture/EP-FIXTURE/thumbnail.png",
+    "captions.json": "out/fixture/EP-FIXTURE/captions.json",
+    "captions.srt": "out/fixture/EP-FIXTURE/captions.srt",
+    "timeline.json": "out/fixture/EP-FIXTURE/timeline.json",
+    "quality-report.md": "out/fixture/EP-FIXTURE/quality-report.md",
+    "alignment-report.md": "out/fixture/EP-FIXTURE/alignment-report.md"
+  },
+  "qa": {
+    "automated": "PASS",
+    "visualReview": "PENDING (agent must inspect contact sheet and phone frames; record findings)",
+    "listeningReview": "PENDING owner playback",
+    "report": "out/fixture/EP-FIXTURE/quality-report.md"
+  },
+  "ownerApproval": {
+    "approved": false,
+    "at": null,
+    "note": null
+  },
+  "publication": {
+    "urls": [],
+    "confirmedAt": null
+  },
+  "stages": {
+    "align": {
+      "key": "d35e1a0f937d9a32e4abb66e1c281e10f6571f151540b1a4332bbb6eca6db65b",
+      "completedAt": "2026-12-12T19:34:08.131Z",
+      "outputs": [
+        "out/fixture/EP-FIXTURE/alignment.json",
+        "out/fixture/EP-FIXTURE/captions.json",
+        "out/fixture/EP-FIXTURE/captions.srt",
+        "out/fixture/EP-FIXTURE/alignment-report.md"
+      ]
+    },
+    "timeline": {
+      "key": "3bd704cf147b85343c43056bc30bd3155f3de439ba654d98bd6d28f82a62e34c",
+      "completedAt": "2026-12-12T19:34:10.532Z",
+      "outputs": [
+        "out/fixture/EP-FIXTURE/film.json",
+        "out/fixture/EP-FIXTURE/timeline.json"
+      ]
+    },
+    "mix": {
+      "key": "9d1bed6213b4d1759bb721c11b986a07ff97e76df0659c7d5020f3688ef0a325",
+      "completedAt": "2026-12-12T19:34:14.382Z",
+      "outputs": [
+        "out/fixture/EP-FIXTURE/build/narration.norm.wav",
+        "out/fixture/EP-FIXTURE/build/mix.json"
+      ]
+    },
+    "typecheck": {
+      "key": "bbca8e14d8950e36b0a5314ae362b3ace83672115d342aa62522df7b33650d78",
+      "completedAt": "2026-12-12T19:44:08.347Z",
+      "outputs": []
+    },
+    "render": {
+      "key": "58d6680d6e3ca57249da13d1d449fd69775989311f11fa5833d0751f426951df",
+      "completedAt": "2026-12-12T19:36:41.763Z",
+      "outputs": [
+        "out/fixture/EP-FIXTURE/final.mp4",
+        "out/fixture/EP-FIXTURE/thumbnail.png"
+      ]
+    },
+    "qa": {
+      "key": "635f54634d4484cc520876c8238ac753b3b8bbd162bfdb8e2da1699b5ec6544d",
+      "completedAt": "2026-12-12T19:44:20.745Z",
+      "outputs": [
+        "out/fixture/EP-FIXTURE/qa.json",
+        "out/fixture/EP-FIXTURE/quality-report.md"
+      ]
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-12T19:34:03.176Z",
+      "status": "DRAFT",
+      "note": "episode created"
+    },
+    {
+      "at": "2026-12-12T19:34:03.182Z",
+      "status": "AWAITING_VOICE",
+      "note": "test folder: manifest created by build"
+    },
+    {
+      "at": "2026-12-12T19:34:03.199Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:34:08.136Z",
+      "status": "ANIMATING",
+      "note": "stage timeline"
+    },
+    {
+      "at": "2026-12-12T19:34:10.537Z",
+      "status": "RENDERING",
+      "note": "stage mix"
+    },
+    {
+      "at": "2026-12-12T19:36:41.765Z",
+      "status": "QA",
+      "note": "stage qa"
+    },
+    {
+      "at": "2026-12-12T19:36:56.839Z",
+      "status": "REVIEW_REQUIRED",
+      "note": "FIXTURE run complete (engine test, never READY)"
+    },
+    {
+      "at": "2026-12-12T19:37:40.181Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:37:41.405Z",
+      "status": "ANIMATING",
+      "note": "stage timeline (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:37:41.412Z",
+      "status": "RENDERING",
+      "note": "stage mix (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:37:49.460Z",
+      "status": "QA",
+      "note": "stage qa (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:37:49.486Z",
+      "status": "REVIEW_REQUIRED",
+      "note": "FIXTURE run complete (engine test, never READY)"
+    },
+    {
+      "at": "2026-12-12T19:44:00.367Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:44:01.347Z",
+      "status": "ANIMATING",
+      "note": "stage timeline (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:44:01.354Z",
+      "status": "RENDERING",
+      "note": "stage mix (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:44:08.380Z",
+      "status": "QA",
+      "note": "stage qa"
+    },
+    {
+      "at": "2026-12-12T19:44:20.763Z",
+      "status": "REVIEW_REQUIRED",
+      "note": "FIXTURE run complete (engine test, never READY)"
+    }
+  ],
+  "buildOptions": {
+    "audio": "out/fixture/EP-FIXTURE/voiceover.FIXTURE.wav",
+    "asr": "fixture:out/fixture/EP-FIXTURE/asr.FIXTURE.json"
+  }
+}

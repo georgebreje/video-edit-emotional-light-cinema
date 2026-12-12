@@ -1,0 +1,8 @@
+CONTINUE EP-FIXTURE (final 1080×1920)
+> voice
+voice: out/m5-proof/EP-FIXTURE-revise/voiceover.FIXTURE.wav, 13.28 s
+> validate
+ERROR film.template.json shots[1].doors.hall[0].frame: anchor "His son" is not in the script
+
+STOPPED at validate (last successful: voice): film.template.json shots[1].doors.hall[0].frame: anchor "His son" is not in the script
+status BLOCKED: fix the blocker, then run: npm run build -- EP-FIXTURE (blocker: validate: film.template.json shots[1].doors.hall[0].frame: anchor "His son" is not in the script)

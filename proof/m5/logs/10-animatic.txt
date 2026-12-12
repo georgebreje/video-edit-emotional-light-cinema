@@ -1,0 +1,2 @@
+animatic: 783 frames (26.1 s ESTIMATED), 7 anchors, rendered in 50.0 s
+wrote out/m5-proof/EP-ANIMATIC-DEMO/animatic.ANIMATIC-ESTIMATED.mp4 (silent, estimated timing; review only, never deliver) and out/m5-proof/EP-ANIMATIC-DEMO/qa/contact-sheet.ANIMATIC-ESTIMATED.png
