@@ -1,5 +1,5 @@
 import React from "react";
-import { r2 } from "../../core/math";
+import { clamp01, r2 } from "../../core/math";
 import { PALETTE, SHADES, mixHex } from "../../core/tokens";
 import { Door } from "../../render/Door";
 import { Glow } from "../../render/Light";
@@ -35,6 +35,8 @@ const Back: React.FC<EnvSlotProps> = ({ state, backgroundActors }) => {
   const vpY = 560;
   const toBottom = (x: number) => 540 + (x - 540) * ((1920 - vpY) / (WALL - vpY));
   const hallClosedGlow = 1 - Math.min(1, state.doors.hall!.open * 4);
+  // The shade is lit by its own bulb: it darkens with the lamp's intensity (lamp switched off → unlit fabric).
+  const lampLit = clamp01(state.lights.lamp! / L.lights.lamp!.intensity);
   return (
     <g>
       <defs>
@@ -85,6 +87,13 @@ const Back: React.FC<EnvSlotProps> = ({ state, backgroundActors }) => {
       <ellipse cx={606} cy={WALL - 4} rx={30} ry={7} fill={mixHex(PALETTE.midnight, PALETTE.earth, 0.25)} />
       <rect x={603} y={940} width={6} height={WALL - 944} fill={mixHex(PALETTE.midnight, PALETTE.earth, 0.3)} />
       <path d="M 582 862 L 630 862 L 658 948 L 554 948 Z" fill="url(#lr-shade)" />
+      {lampLit < 1 ? (
+        <path
+          d="M 582 862 L 630 862 L 658 948 L 554 948 Z"
+          fill={mixHex(SHADES.fabric, PALETTE.midnight, 0.35)}
+          opacity={r2((1 - lampLit) * 100) / 100}
+        />
+      ) : null}
 
       {/* Hallway door: warm hall beyond, with whoever stands there */}
       <rect x={hallLeft - 16} y={hall.top - 18} width={hall.width + 32} height={WALL - hall.top + 18} fill={SHADES.trim} />
@@ -108,6 +117,20 @@ const Back: React.FC<EnvSlotProps> = ({ state, backgroundActors }) => {
       {/* Rug */}
       <path d="M 170 1392 L 930 1392 L 1010 1606 L 90 1606 Z" fill={mixHex(SHADES.fabric, PALETTE.earth, 0.55)} />
       <path d="M 196 1404 L 904 1404 L 976 1592 L 124 1592 Z" fill="none" stroke={mixHex(PALETTE.warmth, PALETTE.earth, 0.55)} strokeWidth={4} opacity={0.55} />
+
+      {/* Background-depth actors who have stepped into the room (along the back wall, e.g. at the lamp). The part of
+          a body still inside the hallway is drawn above, through the doorway only; the part left of the hall door's
+          frame is drawn here, in front of the wall, so walking out of the hallway is continuous. */}
+      {backgroundActors ? (
+        <g>
+          <defs>
+            <clipPath id="lr-room-actors">
+              <rect x={-400} y={0} width={hallLeft - 16 + 400} height={1920} />
+            </clipPath>
+          </defs>
+          <g clipPath="url(#lr-room-actors)">{backgroundActors}</g>
+        </g>
+      ) : null}
     </g>
   );
 };

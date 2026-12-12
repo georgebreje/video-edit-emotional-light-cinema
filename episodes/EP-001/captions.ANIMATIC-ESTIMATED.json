@@ -1,0 +1,359 @@
+{
+  "estimated": true,
+  "note": "ESTIMATED caption timing (animatic only)",
+  "cues": [
+    {
+      "startFrame": 8,
+      "endFrame": 45,
+      "lines": [
+        [
+          {
+            "text": "Every"
+          },
+          {
+            "text": "night,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 45,
+      "endFrame": 111,
+      "lines": [
+        [
+          {
+            "text": "she"
+          },
+          {
+            "text": "came"
+          },
+          {
+            "text": "home"
+          }
+        ],
+        [
+          {
+            "text": "after"
+          },
+          {
+            "text": "midnight,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 111,
+      "endFrame": 158,
+      "lines": [
+        [
+          {
+            "text": "and"
+          },
+          {
+            "text": "every"
+          },
+          {
+            "text": "night,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 158,
+      "endFrame": 213,
+      "lines": [
+        [
+          {
+            "text": "the"
+          },
+          {
+            "text": "lamp"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "window"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 213,
+      "endFrame": 266,
+      "lines": [
+        [
+          {
+            "text": "was"
+          },
+          {
+            "text": "already"
+          },
+          {
+            "text": "on."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 266,
+      "endFrame": 350,
+      "lines": [
+        [
+          {
+            "text": "She"
+          },
+          {
+            "text": "thought"
+          },
+          {
+            "text": "she"
+          }
+        ],
+        [
+          {
+            "text": "kept"
+          },
+          {
+            "text": "forgetting"
+          },
+          {
+            "text": "it."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 350,
+      "endFrame": 399,
+      "lines": [
+        [
+          {
+            "text": "She"
+          },
+          {
+            "text": "never"
+          },
+          {
+            "text": "did."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 399,
+      "endFrame": 436,
+      "lines": [
+        [
+          {
+            "text": "At"
+          },
+          {
+            "text": "eleven,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 436,
+      "endFrame": 506,
+      "lines": [
+        [
+          {
+            "text": "small"
+          },
+          {
+            "text": "feet"
+          },
+          {
+            "text": "crossed"
+          }
+        ],
+        [
+          {
+            "text": "the"
+          },
+          {
+            "text": "dark"
+          },
+          {
+            "text": "room,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 506,
+      "endFrame": 570,
+      "lines": [
+        [
+          {
+            "text": "a"
+          },
+          {
+            "text": "small"
+          },
+          {
+            "text": "hand"
+          }
+        ],
+        [
+          {
+            "text": "found"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "switch,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 570,
+      "endFrame": 648,
+      "lines": [
+        [
+          {
+            "text": "and"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "light",
+            "emphasis": true
+          }
+        ],
+        [
+          {
+            "text": "waited"
+          },
+          {
+            "text": "for"
+          },
+          {
+            "text": "her."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 648,
+      "endFrame": 728,
+      "lines": [
+        [
+          {
+            "text": "Tonight,"
+          },
+          {
+            "text": "she"
+          }
+        ],
+        [
+          {
+            "text": "came"
+          },
+          {
+            "text": "home"
+          },
+          {
+            "text": "early."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 728,
+      "endFrame": 754,
+      "lines": [
+        [
+          {
+            "text": "He"
+          },
+          {
+            "text": "froze,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 754,
+      "endFrame": 826,
+      "lines": [
+        [
+          {
+            "text": "his"
+          },
+          {
+            "text": "hand"
+          },
+          {
+            "text": "still"
+          },
+          {
+            "text": "on"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "lamp."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 826,
+      "endFrame": 877,
+      "lines": [
+        [
+          {
+            "text": "She"
+          },
+          {
+            "text": "knelt"
+          },
+          {
+            "text": "beside"
+          },
+          {
+            "text": "him,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 877,
+      "endFrame": 960,
+      "lines": [
+        [
+          {
+            "text": "and"
+          },
+          {
+            "text": "covered"
+          }
+        ],
+        [
+          {
+            "text": "his"
+          },
+          {
+            "text": "hand"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "hers."
+          }
+        ]
+      ]
+    }
+  ]
+}

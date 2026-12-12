@@ -218,3 +218,7 @@ Also found and fixed during M5: `validate` inside build failed on stale derived 
 - The fixture template mixes fixed frames with anchors tuned to the fixture voice, so its animatic does not resolve (clips overlap at the estimated pace). Production templates should anchor key actions to words.
 - `episode:approve` / `episode:published` were not run (no approvable episode exists; a FIXTURE episode is refused by design).
 - Visual review of the M5 fixture renders was not repeated: frames are identical in content to M4 apart from the caption position in run 03.
+
+## Owner approval and ENGINE_READY (2026-12-12)
+The owner approved the visual benchmark and asked to START. With M1–M5 technical checks passing, the engine is **ENGINE_READY**. Disclosed and still pending: real narration QA (first CONTINUE, EP-001); the benchmark limitations recorded under Milestone 3 still apply.
+

@@ -12,6 +12,7 @@ import { resolveEstimated } from "../scripts/lib/animatic";
 import { episodePaths } from "../scripts/lib/episode";
 import { Stage, StageError, runStages } from "../scripts/lib/pipeline";
 import { checkDeliverables } from "../scripts/lib/stages";
+import { validateAgainst } from "../scripts/lib/schemas";
 
 const FIXTURE = path.resolve("tests/fixtures/EP-FIXTURE");
 const TSX = path.resolve("node_modules/tsx/dist/cli.mjs");
@@ -28,6 +29,12 @@ const SCRIPT60 =
   "Years later, standing in the doorway with his own daughter asleep upstairs, he reached for the switch " +
   "and stopped. The light was never for the dark. It was for whoever came home late, so they would know " +
   "someone had waited.";
+
+describe("schemas", () => {
+  it("every schema file is valid JSON and compiles", () => {
+    for (const name of ["storyboard", "captions", "timeline"] as const) expect(validateAgainst(name, {}).length).toBeGreaterThan(0);
+  });
+});
 
 describe("episode state machine", () => {
   it("allows the workflow path and refuses shortcuts", () => {
@@ -182,7 +189,12 @@ describe("phase A gate", () => {
     expect(checkTemplateAnchors({ shots: [] }, words).join()).toMatch(/no word anchors/);
   });
 
-  const registry = (): ConceptRegistry => JSON.parse(fs.readFileSync("state/concept-registry.json", "utf8")) as ConceptRegistry;
+  // The live registry grows with every episode: test against its two reference entries only.
+  const registry = (): ConceptRegistry => {
+    const r = JSON.parse(fs.readFileSync("state/concept-registry.json", "utf8")) as ConceptRegistry;
+    r.entries = r.entries.filter((e) => e.id === "BENCHMARK-homecoming" || e.id === "EP-EXAMPLE");
+    return r;
+  };
   const entry = (over: Partial<ConceptEntry> = {}): ConceptEntry => ({
     id: "EP-001",
     status: "active",

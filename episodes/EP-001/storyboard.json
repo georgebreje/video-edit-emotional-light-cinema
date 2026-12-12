@@ -1,0 +1,122 @@
+{
+  "episodeId": "EP-001",
+  "title": "The Lamp at Eleven",
+  "beats": [
+    {
+      "id": "b01-window",
+      "anchor": "Every night, she came home after midnight",
+      "environment": "FrontDoor",
+      "actors": ["mother"],
+      "actions": [{ "actor": "mother", "motion": "walk", "note": "enters from the right under the porch light, walking left toward the door", "at": { "word": "came" } }],
+      "lighting": "night façade; the lit window is the only warm interior light; porch light on",
+      "camera": "opens close on the lit window (zoom ~1.8), holds, then pulls back to the full façade",
+      "estimatedSeconds": 3
+    },
+    {
+      "id": "b02-lamp-in-window",
+      "anchor": "the lamp in the window was already on",
+      "environment": "FrontDoor",
+      "actors": ["mother"],
+      "actions": [{ "actor": "mother", "motion": "stop", "note": "stops beside the closed door, facing the window", "at": { "word": "already" } }],
+      "lighting": "unchanged",
+      "camera": "settles wide",
+      "estimatedSeconds": 3
+    },
+    {
+      "id": "b03-forgetting",
+      "anchor": "She thought she kept forgetting it",
+      "environment": "FrontDoor",
+      "actors": ["mother"],
+      "actions": [{ "actor": "mother", "motion": "idle", "note": "looks at the lit window, a small tired tilt of the head", "at": { "word": "thought" } }],
+      "lighting": "unchanged",
+      "camera": "static",
+      "estimatedSeconds": 2
+    },
+    {
+      "id": "b04-reveal",
+      "anchor": "She never did",
+      "environment": "LivingRoom",
+      "actors": ["child"],
+      "actions": [{ "actor": "child", "motion": "idle", "note": "hidden in the hallway behind the closed hall door" }],
+      "lighting": "cut to the dark room: lamp off (shade unlit), cool moon pool, thin warm line under the hall door",
+      "camera": "pushed in (~1.15) toward the lamp and sofa; characters stand at the back-wall line, the lamp's depth",
+      "estimatedSeconds": 2
+    },
+    {
+      "id": "b05-feet",
+      "anchor": "small feet crossed the dark room",
+      "environment": "LivingRoom",
+      "actors": ["child"],
+      "actions": [{ "actor": "child", "motion": "walk", "note": "out of the hallway to the lamp; hall door opens a little first", "at": { "word": "feet" } }],
+      "lighting": "hall door opens to ~0.4: warm spill across the dark floor",
+      "camera": "static",
+      "estimatedSeconds": 2.5
+    },
+    {
+      "id": "b06-switch",
+      "anchor": "a small hand found the switch",
+      "environment": "LivingRoom",
+      "actors": ["child"],
+      "actions": [
+        { "actor": "child", "motion": "stop", "at": { "word": "hand" } },
+        { "actor": "child", "motion": "reach", "target": "lamp switch on the pole", "note": "stretches up; the hand stays on the switch", "at": { "word": "found" } }
+      ],
+      "lighting": "lamp switches on just after \"switch\": lamp glow + floor pool 0 → full in ~6 frames, shade lights up",
+      "camera": "static",
+      "estimatedSeconds": 2
+    },
+    {
+      "id": "b07-light",
+      "anchor": "the light waited for her",
+      "environment": "LivingRoom",
+      "actors": ["child"],
+      "actions": [{ "actor": "child", "motion": "idle", "note": "holds, hand on the switch" }],
+      "lighting": "warm lamp light; the room is no longer dark",
+      "camera": "static",
+      "estimatedSeconds": 2
+    },
+    {
+      "id": "b08-early",
+      "anchor": "Tonight, she came home early",
+      "environment": "LivingRoom",
+      "actors": ["mother", "child"],
+      "actions": [{ "actor": "mother", "motion": "walk", "note": "front door (left) opens; she walks in from the left toward the lamp", "at": { "word": "came" } }],
+      "lighting": "unchanged (the lamp is on)",
+      "camera": "drifts slightly left to take in her entrance",
+      "estimatedSeconds": 2
+    },
+    {
+      "id": "b09-froze",
+      "anchor": "He froze, his hand still on the lamp",
+      "environment": "LivingRoom",
+      "actors": ["mother", "child"],
+      "actions": [
+        { "actor": "child", "motion": "idle", "note": "does not move; hand still on the switch" },
+        { "actor": "mother", "motion": "stop", "note": "stops left of the lamp, facing him", "at": { "word": "still" } }
+      ],
+      "lighting": "unchanged",
+      "camera": "static",
+      "estimatedSeconds": 2.5
+    },
+    {
+      "id": "b10-knelt",
+      "anchor": "She knelt beside him",
+      "environment": "LivingRoom",
+      "actors": ["mother", "child"],
+      "actions": [{ "actor": "mother", "motion": "kneel", "at": { "word": "knelt" } }],
+      "lighting": "unchanged",
+      "camera": "slow push-in starts",
+      "estimatedSeconds": 1.5
+    },
+    {
+      "id": "b11-hands",
+      "anchor": "and covered his hand with hers",
+      "environment": "LivingRoom",
+      "actors": ["mother", "child"],
+      "actions": [{ "actor": "mother", "motion": "reach", "target": "the child's hand on the lamp switch", "note": "her hand settles over his", "at": { "word": "covered" } }],
+      "lighting": "unchanged; the lamp between them",
+      "camera": "push-in ends on the lamp and the two hands (zoom ~1.45); thumbnail at the end of the push",
+      "estimatedSeconds": 3
+    }
+  ]
+}

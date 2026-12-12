@@ -81,7 +81,7 @@
                   "type": "string"
                 },
                 "at": {
-                  "description": "Optional word binding for when the action happens; resolved after real alignment (film.template.json uses AnchorRef: {"spoken": "<phrase>", "word", "edge", "offsetMs"}).",
+                  "description": "Optional word binding for when the action happens; resolved after real alignment (film.template.json uses AnchorRef: {'spoken': '<phrase>', 'word', 'edge', 'offsetMs'}).",
                   "type": "object",
                   "required": [],
                   "additionalProperties": false,

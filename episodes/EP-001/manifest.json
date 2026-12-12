@@ -1,0 +1,45 @@
+{
+  "id": "EP-001",
+  "title": "The Lamp at Eleven",
+  "topic": null,
+  "status": "AWAITING_VOICE",
+  "createdAt": "2026-12-12T19:58:30.676Z",
+  "updatedAt": "2026-12-12T20:09:51.930Z",
+  "fixture": false,
+  "scriptSha256": "13decd586519605cea02843ed6d584682024097aed0a26e274e55a33ae71b134",
+  "audioSha256": null,
+  "audioDurationMs": null,
+  "alignmentProvider": null,
+  "fps": 30,
+  "version": 0,
+  "lastSuccessfulStage": null,
+  "blocker": null,
+  "nextAction": "owner: save the voice as C:\\Users\\georg\\repos\\video-edit-emotional-light-cinema\\episodes\\EP-001\\voiceover.mp3, then send CONTINUE (npm run build -- EP-001)",
+  "outputs": {
+    "animatic": "episodes/EP-001/animatic.ANIMATIC-ESTIMATED.mp4",
+    "animaticContactSheet": "episodes/EP-001/qa/contact-sheet.ANIMATIC-ESTIMATED.png"
+  },
+  "qa": null,
+  "ownerApproval": {
+    "approved": false,
+    "at": null,
+    "note": null
+  },
+  "publication": {
+    "urls": [],
+    "confirmedAt": null
+  },
+  "stages": {},
+  "history": [
+    {
+      "at": "2026-12-12T19:58:30.676Z",
+      "status": "DRAFT",
+      "note": "episode created"
+    },
+    {
+      "at": "2026-12-12T20:09:51.930Z",
+      "status": "AWAITING_VOICE",
+      "note": "phase A checks passed; waiting for the owner's voice file"
+    }
+  ]
+}

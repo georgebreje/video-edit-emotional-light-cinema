@@ -1,0 +1,607 @@
+{
+  "id": "EP-001",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 983,
+  "shots": [
+    {
+      "id": "A-window",
+      "environment": "FrontDoor",
+      "start": 0,
+      "actors": [
+        {
+          "id": "mother",
+          "kind": "mother",
+          "x": 1180,
+          "facing": -1,
+          "clips": [
+            {
+              "motion": "walk",
+              "start": 48,
+              "end": 224,
+              "params": {
+                "toX": 560
+              }
+            },
+            {
+              "motion": "stop",
+              "start": 224,
+              "end": 278
+            },
+            {
+              "motion": "idle",
+              "start": 278,
+              "params": {
+                "head": 0.18,
+                "lean": 0.03,
+                "ease": 30
+              },
+              "end": 344
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "frame": 0,
+          "zoom": 1.8,
+          "cx": 250,
+          "cy": 1010
+        },
+        {
+          "frame": 77,
+          "zoom": 1.8,
+          "cx": 250,
+          "cy": 1010
+        },
+        {
+          "frame": 253,
+          "zoom": 1,
+          "cx": 540,
+          "cy": 960
+        }
+      ],
+      "end": 344
+    },
+    {
+      "id": "B-lamp",
+      "environment": "LivingRoom",
+      "start": 344,
+      "actors": [
+        {
+          "id": "child",
+          "kind": "child",
+          "x": 955,
+          "facing": -1,
+          "depth": "background",
+          "depthScale": 0.78,
+          "clips": [
+            {
+              "motion": "walk",
+              "start": 448,
+              "end": 527,
+              "params": {
+                "toX": 668,
+                "stride": 0.5
+              }
+            },
+            {
+              "motion": "stop",
+              "start": 527,
+              "end": 537
+            },
+            {
+              "motion": "reach",
+              "start": 537,
+              "end": 565,
+              "params": {
+                "hand": "near",
+                "target": {
+                  "kind": "point",
+                  "x": 609,
+                  "y": 1080
+                },
+                "lean": 0.04
+              }
+            },
+            {
+              "motion": "idle",
+              "start": 565,
+              "end": 983
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "x": -80,
+          "facing": 1,
+          "depth": "background",
+          "depthScale": 0.78,
+          "clips": [
+            {
+              "motion": "walk",
+              "start": 682,
+              "end": 776,
+              "params": {
+                "toX": 470
+              }
+            },
+            {
+              "motion": "stop",
+              "start": 776,
+              "end": 832
+            },
+            {
+              "motion": "kneel",
+              "start": 832,
+              "end": 889,
+              "params": {
+                "frontLeg": "far",
+                "shift": 0.05
+              }
+            },
+            {
+              "motion": "reach",
+              "start": 889,
+              "end": 947,
+              "params": {
+                "hand": "near",
+                "target": {
+                  "kind": "point",
+                  "x": 605,
+                  "y": 1072
+                },
+                "lean": 0.05
+              }
+            },
+            {
+              "motion": "idle",
+              "start": 947,
+              "end": 983
+            }
+          ]
+        }
+      ],
+      "doors": {
+        "hall": [
+          {
+            "frame": 438,
+            "value": 0
+          },
+          {
+            "frame": 458,
+            "value": 1,
+            "ease": "inOutSine"
+          }
+        ],
+        "front": [
+          {
+            "frame": 650,
+            "value": 0
+          },
+          {
+            "frame": 682,
+            "value": 0.95,
+            "ease": "inOutSine"
+          }
+        ]
+      },
+      "lights": {
+        "lamp": [
+          {
+            "frame": 565,
+            "value": 0
+          },
+          {
+            "frame": 571,
+            "value": 1,
+            "ease": "inOutSine"
+          }
+        ],
+        "lampPool": [
+          {
+            "frame": 565,
+            "value": 0
+          },
+          {
+            "frame": 572,
+            "value": 1,
+            "ease": "inOutSine"
+          }
+        ]
+      },
+      "camera": [
+        {
+          "frame": 344,
+          "zoom": 1.15,
+          "cx": 660,
+          "cy": 1130
+        },
+        {
+          "frame": 650,
+          "zoom": 1.15,
+          "cx": 660,
+          "cy": 1130
+        },
+        {
+          "frame": 715,
+          "zoom": 1.15,
+          "cx": 580,
+          "cy": 1130
+        },
+        {
+          "frame": 838,
+          "zoom": 1.15,
+          "cx": 580,
+          "cy": 1130
+        },
+        {
+          "frame": 962,
+          "zoom": 1.45,
+          "cx": 600,
+          "cy": 1110
+        }
+      ],
+      "end": 983
+    }
+  ],
+  "captionTop": 300,
+  "captions": [
+    {
+      "startFrame": 8,
+      "endFrame": 45,
+      "lines": [
+        [
+          {
+            "text": "Every"
+          },
+          {
+            "text": "night,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 45,
+      "endFrame": 111,
+      "lines": [
+        [
+          {
+            "text": "she"
+          },
+          {
+            "text": "came"
+          },
+          {
+            "text": "home"
+          }
+        ],
+        [
+          {
+            "text": "after"
+          },
+          {
+            "text": "midnight,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 111,
+      "endFrame": 158,
+      "lines": [
+        [
+          {
+            "text": "and"
+          },
+          {
+            "text": "every"
+          },
+          {
+            "text": "night,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 158,
+      "endFrame": 213,
+      "lines": [
+        [
+          {
+            "text": "the"
+          },
+          {
+            "text": "lamp"
+          },
+          {
+            "text": "in"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "window"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 213,
+      "endFrame": 266,
+      "lines": [
+        [
+          {
+            "text": "was"
+          },
+          {
+            "text": "already"
+          },
+          {
+            "text": "on."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 266,
+      "endFrame": 350,
+      "lines": [
+        [
+          {
+            "text": "She"
+          },
+          {
+            "text": "thought"
+          },
+          {
+            "text": "she"
+          }
+        ],
+        [
+          {
+            "text": "kept"
+          },
+          {
+            "text": "forgetting"
+          },
+          {
+            "text": "it."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 350,
+      "endFrame": 399,
+      "lines": [
+        [
+          {
+            "text": "She"
+          },
+          {
+            "text": "never"
+          },
+          {
+            "text": "did."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 399,
+      "endFrame": 436,
+      "lines": [
+        [
+          {
+            "text": "At"
+          },
+          {
+            "text": "eleven,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 436,
+      "endFrame": 506,
+      "lines": [
+        [
+          {
+            "text": "small"
+          },
+          {
+            "text": "feet"
+          },
+          {
+            "text": "crossed"
+          }
+        ],
+        [
+          {
+            "text": "the"
+          },
+          {
+            "text": "dark"
+          },
+          {
+            "text": "room,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 506,
+      "endFrame": 570,
+      "lines": [
+        [
+          {
+            "text": "a"
+          },
+          {
+            "text": "small"
+          },
+          {
+            "text": "hand"
+          }
+        ],
+        [
+          {
+            "text": "found"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "switch,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 570,
+      "endFrame": 648,
+      "lines": [
+        [
+          {
+            "text": "and"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "light",
+            "emphasis": true
+          }
+        ],
+        [
+          {
+            "text": "waited"
+          },
+          {
+            "text": "for"
+          },
+          {
+            "text": "her."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 648,
+      "endFrame": 728,
+      "lines": [
+        [
+          {
+            "text": "Tonight,"
+          },
+          {
+            "text": "she"
+          }
+        ],
+        [
+          {
+            "text": "came"
+          },
+          {
+            "text": "home"
+          },
+          {
+            "text": "early."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 728,
+      "endFrame": 754,
+      "lines": [
+        [
+          {
+            "text": "He"
+          },
+          {
+            "text": "froze,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 754,
+      "endFrame": 826,
+      "lines": [
+        [
+          {
+            "text": "his"
+          },
+          {
+            "text": "hand"
+          },
+          {
+            "text": "still"
+          },
+          {
+            "text": "on"
+          },
+          {
+            "text": "the"
+          },
+          {
+            "text": "lamp."
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 826,
+      "endFrame": 877,
+      "lines": [
+        [
+          {
+            "text": "She"
+          },
+          {
+            "text": "knelt"
+          },
+          {
+            "text": "beside"
+          },
+          {
+            "text": "him,"
+          }
+        ]
+      ]
+    },
+    {
+      "startFrame": 877,
+      "endFrame": 960,
+      "lines": [
+        [
+          {
+            "text": "and"
+          },
+          {
+            "text": "covered"
+          }
+        ],
+        [
+          {
+            "text": "his"
+          },
+          {
+            "text": "hand"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "hers."
+          }
+        ]
+      ]
+    }
+  ],
+  "estimated": true
+}

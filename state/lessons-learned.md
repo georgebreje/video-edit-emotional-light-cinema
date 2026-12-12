@@ -33,3 +33,8 @@ Record actual observed results only.
 - **Manifests are evidence: keep paths repo-relative.** Absolute paths leaked the user folder into the records.
 - A pipe that closes early (`| head`) kills a Node CLI with EPIPE mid-run; capture to a file instead when the run matters.
 
+## 2026-12-12 — EP-001 phase A
+- **Check the depth of what a hand must touch.** The floor lamp stands on the back-wall line (y 1316), main actors on the front line (y 1480): a front-line hand on the lamp would touch it through depth. EP-001 stages both characters at background depth, and the LivingRoom now draws background actors in the room, not only through the hall doorway.
+- **A schema that is never loaded is never checked.** storyboard.schema.json had unescaped quotes since M4 and only broke at the first real storyboard. Tests now compile every schema.
+- The animatic paid for itself on its first use: it showed the invisible background actors before any voice was recorded.
+

@@ -1,15 +1,15 @@
 {
-  "engineStatus": "REVIEW_REQUIRED",
+  "engineStatus": "ENGINE_READY",
   "bootstrapMilestone": 5,
   "bootstrapMilestones": {
     "1-project": "DONE",
     "2-rig-motions-environments": "DONE",
-    "3-visual-benchmark": "DONE (owner accepted limitations 2026-12-12)",
+    "3-visual-benchmark": "DONE (owner approved 2026-12-12; limitations accepted earlier the same day)",
     "4-audio-alignment-captions": "IMPLEMENTED (fixture-verified with synthesizer timings and with local Whisper small.en); real narration QA pending",
-    "5-start-continue-workflow": "IMPLEMENTED (resumable START/CONTINUE helpers, one build command, animatic; verified on the FIXTURE voice and test folders; START gates exercised; no production episode yet)"
+    "5-start-continue-workflow": "DONE (verified on FIXTURE voice and test folders; first production run at EP-001)"
   },
-  "activeEpisode": null,
-  "episodeStatus": null,
+  "activeEpisode": "EP-001",
+  "episodeStatus": "AWAITING_VOICE",
   "lastVerifiedStage": "M5: npm run check 69/69; npm run fixture:e2e (preview) and -- --full through npm run build: all automated QA checks passed; repeated CONTINUE skipped every stage (final SHA-256 unchanged); missing voice, script revision and voice mismatch stop as designed",
   "lastSuccessfulCheck": "2026-12-12 npm run check + npm run fixture:e2e -- --full (via npm run build)",
   "evidence": {
@@ -35,13 +35,13 @@
       "animaticContactSheet": "proof/m5/contact-sheet.ANIMATIC-ESTIMATED.png"
     }
   },
-  "blocker": "Owner visual approval of the benchmark is still required for ENGINE_READY (limitations were accepted, not approved). Real narration QA stays pending until the first CONTINUE (disclosed, allowed by BOOTSTRAP M5).",
-  "ownerVisualApproval": false,
+  "blocker": null,
+  "ownerVisualApproval": true,
   "ownerAcceptedBenchmarkLimitations": {
     "date": "2026-12-12",
     "scope": "Owner explicitly accepted the documented benchmark limitations (no agent playback, side-profile rig only, ellipse shadows, phone readability judged from downscaled frames) and asked to start M4. This is not a full visual approval; ENGINE_READY still requires M4–M5 and technical checks."
   },
-  "nextAction": "Owner: watch proof/benchmark/benchmark-1080x1920.SILENT-FIXTURE.mp4 and give (or refuse) visual approval. On approval the engine becomes ENGINE_READY and START creates EP-001 (npm run episode:start).",
+  "nextAction": "owner: save the voice as C:\\Users\\georg\\repos\\video-edit-emotional-light-cinema\\episodes\\EP-001\\voiceover.mp3, then send CONTINUE (npm run build -- EP-001)",
   "localTools": {
     "whisper": {
       "installed": "2026-12-12",
@@ -61,5 +61,16 @@
       "decision": "Benchmark and example registry entries do not count for the setting rule; FrontDoor and LivingRoom may be reused (WORKFLOW.md A1). Device, hook, perspective and ending rules unchanged."
     }
   },
-  "episodes": []
+  "episodes": [
+    {
+      "id": "EP-001",
+      "status": "AWAITING_VOICE",
+      "manifest": "episodes/EP-001/manifest.json"
+    }
+  ],
+  "ownerVisualApprovalRecord": {
+    "date": "2026-12-12",
+    "scope": "Owner approved the visual benchmark (proof/benchmark/benchmark-1080x1920.SILENT-FIXTURE.mp4) and asked to START. Earlier accepted limitations still apply and stay documented."
+  },
+  "realNarrationQa": "PENDING until the first CONTINUE (EP-001); disclosed as allowed by BOOTSTRAP M5"
 }

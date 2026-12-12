@@ -1,0 +1,93 @@
+{
+  "id": "EP-001",
+  "captionTop": 300,
+  "thumbnail": { "spoken": "with hers", "word": "hers", "edge": "end", "offsetMs": 500 },
+  "shots": [
+    {
+      "id": "A-window",
+      "environment": "FrontDoor",
+      "start": 0,
+      "actors": [
+        {
+          "id": "mother",
+          "kind": "mother",
+          "x": 1180,
+          "facing": -1,
+          "clips": [
+            { "motion": "walk", "start": { "spoken": "she came home after midnight", "word": "she" }, "end": { "spoken": "was already on", "word": "already" }, "params": { "toX": 560 } },
+            { "motion": "stop", "start": { "spoken": "was already on", "word": "already" } },
+            { "motion": "idle", "start": { "spoken": "She thought she kept", "word": "thought" }, "params": { "head": 0.18, "lean": 0.03, "ease": 30 } }
+          ]
+        }
+      ],
+      "camera": [
+        { "frame": 0, "zoom": 1.8, "cx": 250, "cy": 1010 },
+        { "frame": { "spoken": "she came home after midnight", "word": "after" }, "zoom": 1.8, "cx": 250, "cy": 1010 },
+        { "frame": { "spoken": "was already on", "word": "on", "edge": "end" }, "zoom": 1, "cx": 540, "cy": 960 }
+      ]
+    },
+    {
+      "id": "B-lamp",
+      "environment": "LivingRoom",
+      "start": { "spoken": "She never did", "edge": "before" },
+      "actors": [
+        {
+          "id": "child",
+          "kind": "child",
+          "x": 955,
+          "facing": -1,
+          "depth": "background",
+          "depthScale": 0.78,
+          "clips": [
+            { "motion": "walk", "start": { "spoken": "small feet crossed", "word": "feet" }, "end": { "spoken": "a small hand found", "word": "hand" }, "params": { "toX": 668, "stride": 0.5 } },
+            { "motion": "stop", "start": { "spoken": "a small hand found", "word": "hand" } },
+            { "motion": "reach", "start": { "spoken": "found the switch", "word": "found" }, "end": { "spoken": "found the switch", "word": "switch", "edge": "end" }, "params": { "hand": "near", "target": { "kind": "point", "x": 609, "y": 1080 }, "lean": 0.04 } },
+            { "motion": "idle", "start": { "spoken": "found the switch", "word": "switch", "edge": "end" } }
+          ]
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "x": -80,
+          "facing": 1,
+          "depth": "background",
+          "depthScale": 0.78,
+          "clips": [
+            { "motion": "walk", "start": { "spoken": "Tonight, she came home early", "word": "came" }, "end": { "spoken": "his hand still on the lamp", "word": "still" }, "params": { "toX": 470 } },
+            { "motion": "stop", "start": { "spoken": "his hand still on the lamp", "word": "still" } },
+            { "motion": "kneel", "start": { "spoken": "She knelt beside him", "word": "knelt", "offsetMs": -200 }, "end": { "spoken": "and covered his hand", "word": "covered" }, "params": { "frontLeg": "far", "shift": 0.05 } },
+            { "motion": "reach", "start": { "spoken": "and covered his hand", "word": "covered" }, "end": { "spoken": "with hers", "word": "hers", "edge": "end" }, "params": { "hand": "near", "target": { "kind": "point", "x": 605, "y": 1072 }, "lean": 0.05 } },
+            { "motion": "idle", "start": { "spoken": "with hers", "word": "hers", "edge": "end" } }
+          ]
+        }
+      ],
+      "doors": {
+        "hall": [
+          { "frame": { "spoken": "small feet crossed", "word": "small" }, "value": 0 },
+          { "frame": { "spoken": "small feet crossed", "word": "crossed" }, "value": 1, "ease": "inOutSine" }
+        ],
+        "front": [
+          { "frame": { "spoken": "Tonight, she came home early", "word": "Tonight" }, "value": 0 },
+          { "frame": { "spoken": "Tonight, she came home early", "word": "came" }, "value": 0.95, "ease": "inOutSine" }
+        ]
+      },
+      "lights": {
+        "lamp": [
+          { "frame": { "spoken": "found the switch", "word": "switch", "edge": "end" }, "value": 0 },
+          { "frame": { "spoken": "found the switch", "word": "switch", "edge": "end", "offsetMs": 200 }, "value": 1, "ease": "inOutSine" }
+        ],
+        "lampPool": [
+          { "frame": { "spoken": "found the switch", "word": "switch", "edge": "end" }, "value": 0 },
+          { "frame": { "spoken": "found the switch", "word": "switch", "edge": "end", "offsetMs": 260 }, "value": 1, "ease": "inOutSine" }
+        ]
+      },
+      "camera": [
+        { "frame": { "spoken": "She never did", "edge": "before" }, "zoom": 1.15, "cx": 660, "cy": 1130 },
+        { "frame": { "spoken": "Tonight, she came home early", "word": "Tonight" }, "zoom": 1.15, "cx": 660, "cy": 1130 },
+        { "frame": { "spoken": "Tonight, she came home early", "word": "early", "edge": "end" }, "zoom": 1.15, "cx": 580, "cy": 1130 },
+        { "frame": { "spoken": "She knelt beside him", "word": "knelt" }, "zoom": 1.15, "cx": 580, "cy": 1130 },
+        { "frame": { "spoken": "with hers", "word": "hers", "edge": "end", "offsetMs": 500 }, "zoom": 1.45, "cx": 600, "cy": 1110 }
+      ]
+    }
+  ]
+}

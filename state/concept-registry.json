@@ -24,9 +24,19 @@
       "hook": "Father arrives at the front door at night",
       "device": "Homecoming: father opens the door, sets the briefcase down, kneels; child runs into a hug",
       "signatureLight": "Front door spill grows with the door gap; hall door opens on the mother in warm backlight",
-      "actors": ["father", "child", "mother"],
-      "environments": ["FrontDoor", "LivingRoom"],
-      "props": ["briefcase", "floor lamp"],
+      "actors": [
+        "father",
+        "child",
+        "mother"
+      ],
+      "environments": [
+        "FrontDoor",
+        "LivingRoom"
+      ],
+      "props": [
+        "briefcase",
+        "floor lamp"
+      ],
       "payoff": "Hug on the floor; mother at the hall door",
       "scores": null,
       "rejected": []
@@ -39,20 +49,92 @@
       "hook": "\"Every evening, he came home exhausted.\"",
       "device": "The child's repeated question (\"Dad, can we play?\") answered with \"tomorrow\" until the child stops asking",
       "signatureLight": "not specified (writing reference only)",
-      "actors": ["father", "child"],
-      "environments": ["not specified"],
+      "actors": [
+        "father",
+        "child"
+      ],
+      "environments": [
+        "not specified"
+      ],
       "props": [],
       "payoff": "\"He needed him today.\"",
       "scores": null,
       "rejected": []
+    },
+    {
+      "id": "EP-001",
+      "status": "active",
+      "format": "hidden sacrifice / small act, large impact (child's perspective)",
+      "perspective": "child",
+      "hook": "A single lit window in a dark night façade, held close before anyone appears; \"Every night, she came home after midnight\"",
+      "device": "The lamp switched on in secret for someone still out: a child switches the living-room lamp on every night so his mother never comes home to a dark house",
+      "signatureLight": "Floor lamp switched on in a dark room (seen from outside as the lit window); hall-door spill as the child comes out",
+      "actors": [
+        "mother",
+        "child"
+      ],
+      "environments": [
+        "FrontDoor",
+        "LivingRoom"
+      ],
+      "props": [
+        "floor lamp"
+      ],
+      "payoff": "Two hands on one lamp: \"She knelt beside him, and covered his hand with hers.\"",
+      "scores": {
+        "clarity": 4,
+        "distinctiveness": 4,
+        "emotionalStakes": 4,
+        "feasibility": 4
+      },
+      "rejected": [
+        {
+          "summary": "Two Ways Through the Door: mother at the front door, carrying the day in vs setting the bag down outside (same problem/two choices)",
+          "scores": {
+            "clarity": 3,
+            "distinctiveness": 2,
+            "emotionalStakes": 3,
+            "feasibility": 5
+          },
+          "reason": "Bag-down + kneel at the front door is the benchmark device; two versions in 30 s read poorly at phone size"
+        },
+        {
+          "summary": "The Last Goodnight: the child's nightly call for one more goodnight stops one night (late realization, mother)",
+          "scores": {
+            "clarity": 4,
+            "distinctiveness": 3,
+            "emotionalStakes": 4,
+            "feasibility": 2
+          },
+          "reason": "Needs the Bedroom environment and sit/lie motions; repeated-request structure echoes EP-EXAMPLE"
+        }
+      ]
     }
   ],
   "alreadyUsed": {
     "note": "Summary of the entries above, so new concepts avoid them. Update it with every new entry.",
-    "devices": ["homecoming through the front door + kneel + hug", "repeated child question answered with 'tomorrow'"],
-    "hooks": ["father arriving at the front door at night", "\"Every evening, he came home exhausted.\""],
-    "environments": ["FrontDoor", "LivingRoom"],
-    "perspectives": ["father", "father"],
-    "payoffLines": ["\"He needed him today.\""]
+    "devices": [
+      "homecoming through the front door + kneel + hug",
+      "repeated child question answered with 'tomorrow'",
+      "The lamp switched on in secret for someone still out: a child switches the living-room lamp on every night so his mother never comes home to a dark house"
+    ],
+    "hooks": [
+      "father arriving at the front door at night",
+      "\"Every evening, he came home exhausted.\"",
+      "A single lit window in a dark night façade, held close before anyone appears; \"Every night, she came home after midnight\""
+    ],
+    "environments": [
+      "FrontDoor",
+      "LivingRoom"
+    ],
+    "perspectives": [
+      "father",
+      "father",
+      "child"
+    ],
+    "payoffLines": [
+      "\"He needed him today.\"",
+      "\"She knelt beside him, and covered his hand with hers.\""
+    ]
   }
 }

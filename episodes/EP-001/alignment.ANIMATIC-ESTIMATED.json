@@ -1,0 +1,640 @@
+{
+  "episode": "EP-001",
+  "estimated": true,
+  "note": "ESTIMATED word timings (syllable heuristic, src/pipeline/estimate.ts). Animatic only: never a real alignment.",
+  "scriptSha256": "13decd586519605cea02843ed6d584682024097aed0a26e274e55a33ae71b134",
+  "audioSha256": null,
+  "durationMs": 31960,
+  "words": [
+    {
+      "i": 0,
+      "text": "Every",
+      "norm": "every",
+      "punct": "",
+      "status": "match",
+      "startMs": 350,
+      "endMs": 1010
+    },
+    {
+      "i": 1,
+      "text": "night,",
+      "norm": "night",
+      "punct": ",",
+      "status": "match",
+      "startMs": 1050,
+      "endMs": 1330
+    },
+    {
+      "i": 2,
+      "text": "she",
+      "norm": "she",
+      "punct": "",
+      "status": "match",
+      "startMs": 1590,
+      "endMs": 1870
+    },
+    {
+      "i": 3,
+      "text": "came",
+      "norm": "came",
+      "punct": "",
+      "status": "match",
+      "startMs": 1910,
+      "endMs": 2190
+    },
+    {
+      "i": 4,
+      "text": "home",
+      "norm": "home",
+      "punct": "",
+      "status": "match",
+      "startMs": 2230,
+      "endMs": 2510
+    },
+    {
+      "i": 5,
+      "text": "after",
+      "norm": "after",
+      "punct": "",
+      "status": "match",
+      "startMs": 2550,
+      "endMs": 3020
+    },
+    {
+      "i": 6,
+      "text": "midnight,",
+      "norm": "midnight",
+      "punct": ",",
+      "status": "match",
+      "startMs": 3060,
+      "endMs": 3530
+    },
+    {
+      "i": 7,
+      "text": "and",
+      "norm": "and",
+      "punct": "",
+      "status": "match",
+      "startMs": 3790,
+      "endMs": 4070
+    },
+    {
+      "i": 8,
+      "text": "every",
+      "norm": "every",
+      "punct": "",
+      "status": "match",
+      "startMs": 4110,
+      "endMs": 4770
+    },
+    {
+      "i": 9,
+      "text": "night,",
+      "norm": "night",
+      "punct": ",",
+      "status": "match",
+      "startMs": 4810,
+      "endMs": 5090
+    },
+    {
+      "i": 10,
+      "text": "the",
+      "norm": "the",
+      "punct": "",
+      "status": "match",
+      "startMs": 5350,
+      "endMs": 5630
+    },
+    {
+      "i": 11,
+      "text": "lamp",
+      "norm": "lamp",
+      "punct": "",
+      "status": "match",
+      "startMs": 5670,
+      "endMs": 5950
+    },
+    {
+      "i": 12,
+      "text": "in",
+      "norm": "in",
+      "punct": "",
+      "status": "match",
+      "startMs": 5990,
+      "endMs": 6270
+    },
+    {
+      "i": 13,
+      "text": "the",
+      "norm": "the",
+      "punct": "",
+      "status": "match",
+      "startMs": 6310,
+      "endMs": 6590
+    },
+    {
+      "i": 14,
+      "text": "window",
+      "norm": "window",
+      "punct": "",
+      "status": "match",
+      "startMs": 6630,
+      "endMs": 7100
+    },
+    {
+      "i": 15,
+      "text": "was",
+      "norm": "was",
+      "punct": "",
+      "status": "match",
+      "startMs": 7140,
+      "endMs": 7420
+    },
+    {
+      "i": 16,
+      "text": "already",
+      "norm": "already",
+      "punct": "",
+      "status": "match",
+      "startMs": 7460,
+      "endMs": 8120
+    },
+    {
+      "i": 17,
+      "text": "on.",
+      "norm": "on",
+      "punct": ".",
+      "status": "match",
+      "startMs": 8160,
+      "endMs": 8440
+    },
+    {
+      "i": 18,
+      "text": "She",
+      "norm": "she",
+      "punct": "",
+      "status": "match",
+      "startMs": 8960,
+      "endMs": 9240
+    },
+    {
+      "i": 19,
+      "text": "thought",
+      "norm": "thought",
+      "punct": "",
+      "status": "match",
+      "startMs": 9280,
+      "endMs": 9560
+    },
+    {
+      "i": 20,
+      "text": "she",
+      "norm": "she",
+      "punct": "",
+      "status": "match",
+      "startMs": 9600,
+      "endMs": 9880
+    },
+    {
+      "i": 21,
+      "text": "kept",
+      "norm": "kept",
+      "punct": "",
+      "status": "match",
+      "startMs": 9920,
+      "endMs": 10200
+    },
+    {
+      "i": 22,
+      "text": "forgetting",
+      "norm": "forgetting",
+      "punct": "",
+      "status": "match",
+      "startMs": 10240,
+      "endMs": 10900
+    },
+    {
+      "i": 23,
+      "text": "it.",
+      "norm": "it",
+      "punct": ".",
+      "status": "match",
+      "startMs": 10940,
+      "endMs": 11220
+    },
+    {
+      "i": 24,
+      "text": "She",
+      "norm": "she",
+      "punct": "",
+      "status": "match",
+      "startMs": 11740,
+      "endMs": 12020
+    },
+    {
+      "i": 25,
+      "text": "never",
+      "norm": "never",
+      "punct": "",
+      "status": "match",
+      "startMs": 12060,
+      "endMs": 12530
+    },
+    {
+      "i": 26,
+      "text": "did.",
+      "norm": "did",
+      "punct": ".",
+      "status": "match",
+      "startMs": 12570,
+      "endMs": 12850
+    },
+    {
+      "i": 27,
+      "text": "At",
+      "norm": "at",
+      "punct": "",
+      "status": "match",
+      "startMs": 13370,
+      "endMs": 13650
+    },
+    {
+      "i": 28,
+      "text": "eleven,",
+      "norm": "eleven",
+      "punct": ",",
+      "status": "match",
+      "startMs": 13690,
+      "endMs": 14350
+    },
+    {
+      "i": 29,
+      "text": "small",
+      "norm": "small",
+      "punct": "",
+      "status": "match",
+      "startMs": 14610,
+      "endMs": 14890
+    },
+    {
+      "i": 30,
+      "text": "feet",
+      "norm": "feet",
+      "punct": "",
+      "status": "match",
+      "startMs": 14930,
+      "endMs": 15210
+    },
+    {
+      "i": 31,
+      "text": "crossed",
+      "norm": "crossed",
+      "punct": "",
+      "status": "match",
+      "startMs": 15250,
+      "endMs": 15720
+    },
+    {
+      "i": 32,
+      "text": "the",
+      "norm": "the",
+      "punct": "",
+      "status": "match",
+      "startMs": 15760,
+      "endMs": 16040
+    },
+    {
+      "i": 33,
+      "text": "dark",
+      "norm": "dark",
+      "punct": "",
+      "status": "match",
+      "startMs": 16080,
+      "endMs": 16360
+    },
+    {
+      "i": 34,
+      "text": "room,",
+      "norm": "room",
+      "punct": ",",
+      "status": "match",
+      "startMs": 16400,
+      "endMs": 16680
+    },
+    {
+      "i": 35,
+      "text": "a",
+      "norm": "a",
+      "punct": "",
+      "status": "match",
+      "startMs": 16940,
+      "endMs": 17220
+    },
+    {
+      "i": 36,
+      "text": "small",
+      "norm": "small",
+      "punct": "",
+      "status": "match",
+      "startMs": 17260,
+      "endMs": 17540
+    },
+    {
+      "i": 37,
+      "text": "hand",
+      "norm": "hand",
+      "punct": "",
+      "status": "match",
+      "startMs": 17580,
+      "endMs": 17860
+    },
+    {
+      "i": 38,
+      "text": "found",
+      "norm": "found",
+      "punct": "",
+      "status": "match",
+      "startMs": 17900,
+      "endMs": 18180
+    },
+    {
+      "i": 39,
+      "text": "the",
+      "norm": "the",
+      "punct": "",
+      "status": "match",
+      "startMs": 18220,
+      "endMs": 18500
+    },
+    {
+      "i": 40,
+      "text": "switch,",
+      "norm": "switch",
+      "punct": ",",
+      "status": "match",
+      "startMs": 18540,
+      "endMs": 18820
+    },
+    {
+      "i": 41,
+      "text": "and",
+      "norm": "and",
+      "punct": "",
+      "status": "match",
+      "startMs": 19080,
+      "endMs": 19360
+    },
+    {
+      "i": 42,
+      "text": "the",
+      "norm": "the",
+      "punct": "",
+      "status": "match",
+      "startMs": 19400,
+      "endMs": 19680
+    },
+    {
+      "i": 43,
+      "text": "light",
+      "norm": "light",
+      "punct": "",
+      "status": "match",
+      "startMs": 19720,
+      "endMs": 20000
+    },
+    {
+      "i": 44,
+      "text": "waited",
+      "norm": "waited",
+      "punct": "",
+      "status": "match",
+      "startMs": 20040,
+      "endMs": 20510
+    },
+    {
+      "i": 45,
+      "text": "for",
+      "norm": "for",
+      "punct": "",
+      "status": "match",
+      "startMs": 20550,
+      "endMs": 20830
+    },
+    {
+      "i": 46,
+      "text": "her.",
+      "norm": "her",
+      "punct": ".",
+      "status": "match",
+      "startMs": 20870,
+      "endMs": 21150
+    },
+    {
+      "i": 47,
+      "text": "Tonight,",
+      "norm": "tonight",
+      "punct": ",",
+      "status": "match",
+      "startMs": 21670,
+      "endMs": 22140
+    },
+    {
+      "i": 48,
+      "text": "she",
+      "norm": "she",
+      "punct": "",
+      "status": "match",
+      "startMs": 22400,
+      "endMs": 22680
+    },
+    {
+      "i": 49,
+      "text": "came",
+      "norm": "came",
+      "punct": "",
+      "status": "match",
+      "startMs": 22720,
+      "endMs": 23000
+    },
+    {
+      "i": 50,
+      "text": "home",
+      "norm": "home",
+      "punct": "",
+      "status": "match",
+      "startMs": 23040,
+      "endMs": 23320
+    },
+    {
+      "i": 51,
+      "text": "early.",
+      "norm": "early",
+      "punct": ".",
+      "status": "match",
+      "startMs": 23360,
+      "endMs": 23830
+    },
+    {
+      "i": 52,
+      "text": "He",
+      "norm": "he",
+      "punct": "",
+      "status": "match",
+      "startMs": 24350,
+      "endMs": 24630
+    },
+    {
+      "i": 53,
+      "text": "froze,",
+      "norm": "froze",
+      "punct": ",",
+      "status": "match",
+      "startMs": 24670,
+      "endMs": 24950
+    },
+    {
+      "i": 54,
+      "text": "his",
+      "norm": "his",
+      "punct": "",
+      "status": "match",
+      "startMs": 25210,
+      "endMs": 25490
+    },
+    {
+      "i": 55,
+      "text": "hand",
+      "norm": "hand",
+      "punct": "",
+      "status": "match",
+      "startMs": 25530,
+      "endMs": 25810
+    },
+    {
+      "i": 56,
+      "text": "still",
+      "norm": "still",
+      "punct": "",
+      "status": "match",
+      "startMs": 25850,
+      "endMs": 26130
+    },
+    {
+      "i": 57,
+      "text": "on",
+      "norm": "on",
+      "punct": "",
+      "status": "match",
+      "startMs": 26170,
+      "endMs": 26450
+    },
+    {
+      "i": 58,
+      "text": "the",
+      "norm": "the",
+      "punct": "",
+      "status": "match",
+      "startMs": 26490,
+      "endMs": 26770
+    },
+    {
+      "i": 59,
+      "text": "lamp.",
+      "norm": "lamp",
+      "punct": ".",
+      "status": "match",
+      "startMs": 26810,
+      "endMs": 27090
+    },
+    {
+      "i": 60,
+      "text": "She",
+      "norm": "she",
+      "punct": "",
+      "status": "match",
+      "startMs": 27610,
+      "endMs": 27890
+    },
+    {
+      "i": 61,
+      "text": "knelt",
+      "norm": "knelt",
+      "punct": "",
+      "status": "match",
+      "startMs": 27930,
+      "endMs": 28210
+    },
+    {
+      "i": 62,
+      "text": "beside",
+      "norm": "beside",
+      "punct": "",
+      "status": "match",
+      "startMs": 28250,
+      "endMs": 28720
+    },
+    {
+      "i": 63,
+      "text": "him,",
+      "norm": "him",
+      "punct": ",",
+      "status": "match",
+      "startMs": 28760,
+      "endMs": 29040
+    },
+    {
+      "i": 64,
+      "text": "and",
+      "norm": "and",
+      "punct": "",
+      "status": "match",
+      "startMs": 29300,
+      "endMs": 29580
+    },
+    {
+      "i": 65,
+      "text": "covered",
+      "norm": "covered",
+      "punct": "",
+      "status": "match",
+      "startMs": 29620,
+      "endMs": 30280
+    },
+    {
+      "i": 66,
+      "text": "his",
+      "norm": "his",
+      "punct": "",
+      "status": "match",
+      "startMs": 30320,
+      "endMs": 30600
+    },
+    {
+      "i": 67,
+      "text": "hand",
+      "norm": "hand",
+      "punct": "",
+      "status": "match",
+      "startMs": 30640,
+      "endMs": 30920
+    },
+    {
+      "i": 68,
+      "text": "with",
+      "norm": "with",
+      "punct": "",
+      "status": "match",
+      "startMs": 30960,
+      "endMs": 31240
+    },
+    {
+      "i": 69,
+      "text": "hers.",
+      "norm": "hers",
+      "punct": ".",
+      "status": "match",
+      "startMs": 31280,
+      "endMs": 31560
+    }
+  ]
+}

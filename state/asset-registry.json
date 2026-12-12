@@ -2,10 +2,33 @@
   "implemented": {
     "characters": {
       "rig": "src/rig/{bodies,pose,solve}.ts — shared skeleton (pelvis, spine, neck/head, shoulders, elbows, wrists, hips, knees, ankles, feet); legs always two-bone IK to planted ankles; arms FK or IK; side-profile silhouettes with near/far depth layering",
-      "father": { "heightPx": 620, "ratio": 1.0, "hair": "short", "notes": "wider chest, coat with short hem" },
-      "mother": { "heightPx": 558, "ratio": 0.9, "hair": "bob", "notes": "organic silhouette, tunic hem flare" },
-      "child": { "heightPx": 334.8, "ratio": 0.54, "hair": "tuft", "notes": "larger head proportion, shorter limbs" },
-      "anchors": ["chestFront", "back", "upperBack", "neckBack", "shoulder", "kneeTopFront", "headBack"],
+      "father": {
+        "heightPx": 620,
+        "ratio": 1.0,
+        "hair": "short",
+        "notes": "wider chest, coat with short hem"
+      },
+      "mother": {
+        "heightPx": 558,
+        "ratio": 0.9,
+        "hair": "bob",
+        "notes": "organic silhouette, tunic hem flare"
+      },
+      "child": {
+        "heightPx": 334.8,
+        "ratio": 0.54,
+        "hair": "tuft",
+        "notes": "larger head proportion, shorter limbs"
+      },
+      "anchors": [
+        "chestFront",
+        "back",
+        "upperBack",
+        "neckBack",
+        "shoulder",
+        "kneeTopFront",
+        "headBack"
+      ],
       "render": "src/render/Character.tsx — matte fills, light-direction gradient clipped to silhouette, no outlines/glow"
     },
     "environments": {
@@ -13,27 +36,109 @@
         "layout": "src/env/layouts.ts FRONT_DOOR",
         "view": "src/env/views/FrontDoorView.tsx",
         "groundY": 1480,
-        "doors": ["front (hinge right, swings away)"],
-        "lights": ["porch (glow)", "porchPool", "window (glow)", "windowPool", "doorSpill (scales with door gap)"]
+        "doors": [
+          "front (hinge right, swings away)"
+        ],
+        "lights": [
+          "porch (glow)",
+          "porchPool",
+          "window (glow)",
+          "windowPool",
+          "doorSpill (scales with door gap)"
+        ]
       },
       "LivingRoom": {
         "layout": "src/env/layouts.ts LIVING_ROOM",
         "view": "src/env/views/LivingRoomView.tsx",
         "groundY": 1480,
         "wallBaseY": 1320,
-        "doors": ["front (hinge left, toward camera)", "hall (hinge right, toward camera; background actors stand behind its panel)"],
-        "lights": ["lamp (key)", "lampPool", "moon (cool pool)", "hallSpill (scales with door gap)"]
+        "doors": [
+          "front (hinge left, toward camera)",
+          "hall (hinge right, toward camera; background actors stand behind its panel)"
+        ],
+        "lights": [
+          "lamp (key)",
+          "lampPool",
+          "moon (cool pool)",
+          "hallSpill (scales with door gap)"
+        ],
+        "lampSwitch": {
+          "pole": {
+            "x": 606,
+            "yTop": 940,
+            "yBottom": 1316
+          },
+          "switchPoint": {
+            "x": 609,
+            "y": 1080
+          },
+          "notes": "lights.lamp / lights.lampPool keys switch the lamp; the shade darkens with lamp intensity (EP-001)"
+        },
+        "backgroundDepth": "Background-depth actors (wallBaseY 1320, depthScale ~0.78) are visible in the hallway (through the doorway) and in the room left of the hall door frame (x < 870), e.g. at the lamp. Added for EP-001."
       }
     },
     "components": {
-      "Door": { "source": "src/render/Door.tsx", "interactions": ["open amount keyframes", "handle anchor for IK"], "usedIn": ["FrontDoor.front", "LivingRoom.front", "LivingRoom.hall"] },
-      "Lamp": { "source": "src/env/views/LivingRoomView.tsx (inline floor lamp)", "notes": "not yet extracted as an independent component" },
-      "Window": { "source": "FrontDoorView / LivingRoomView (inline)", "notes": "not yet extracted as an independent component" },
-      "Sofa": { "source": "src/env/views/LivingRoomView.tsx (inline)", "notes": "not yet extracted" },
-      "Briefcase": { "source": "src/render/Props.tsx + src/props/props.ts", "dimsPx": { "width": 136.4, "height": 93, "handle": 19.84 }, "interactions": ["carry (near|far hand)", "putDown → rests on floor"] },
-      "Light": { "source": "src/render/Light.tsx", "kinds": ["glow (screen radial falloff)", "pool (floor)", "spill (door-gated)"], "groundShadow": "contact / AO / cast ellipses" },
-      "Captions": { "source": "src/render/Captions.tsx", "font": "EB Garamond 400 + italic (OFL-1.1, bundled via @fontsource/eb-garamond 5.3.1), fallback Georgia" }
+      "Door": {
+        "source": "src/render/Door.tsx",
+        "interactions": [
+          "open amount keyframes",
+          "handle anchor for IK"
+        ],
+        "usedIn": [
+          "FrontDoor.front",
+          "LivingRoom.front",
+          "LivingRoom.hall"
+        ]
+      },
+      "Lamp": {
+        "source": "src/env/views/LivingRoomView.tsx (inline floor lamp)",
+        "notes": "not yet extracted as an independent component"
+      },
+      "Window": {
+        "source": "FrontDoorView / LivingRoomView (inline)",
+        "notes": "not yet extracted as an independent component"
+      },
+      "Sofa": {
+        "source": "src/env/views/LivingRoomView.tsx (inline)",
+        "notes": "not yet extracted"
+      },
+      "Briefcase": {
+        "source": "src/render/Props.tsx + src/props/props.ts",
+        "dimsPx": {
+          "width": 136.4,
+          "height": 93,
+          "handle": 19.84
+        },
+        "interactions": [
+          "carry (near|far hand)",
+          "putDown → rests on floor"
+        ]
+      },
+      "Light": {
+        "source": "src/render/Light.tsx",
+        "kinds": [
+          "glow (screen radial falloff)",
+          "pool (floor)",
+          "spill (door-gated)"
+        ],
+        "groundShadow": "contact / AO / cast ellipses"
+      },
+      "Captions": {
+        "source": "src/render/Captions.tsx",
+        "font": "EB Garamond 400 + italic (OFL-1.1, bundled via @fontsource/eb-garamond 5.3.1), fallback Georgia"
+      }
     }
   },
-  "planned": ["Bedroom", "QuietStreet", "Kitchen", "Workplace", "Lantern", "Table", "Chair", "Bed", "Clock", "extract Lamp/Window/Sofa as standalone components"]
+  "planned": [
+    "Bedroom",
+    "QuietStreet",
+    "Kitchen",
+    "Workplace",
+    "Lantern",
+    "Table",
+    "Chair",
+    "Bed",
+    "Clock",
+    "extract Lamp/Window/Sofa as standalone components"
+  ]
 }

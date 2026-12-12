@@ -1,0 +1,270 @@
+{
+  "fps": 30,
+  "durationFrames": 983,
+  "audioDurationMs": 31960,
+  "finalHoldMs": 800,
+  "estimated": true,
+  "scriptSha256": "13decd586519605cea02843ed6d584682024097aed0a26e274e55a33ae71b134",
+  "audioSha256": null,
+  "alignmentSha256": "0c6d681fb763b5a5ee5c17769581109fe0a11074df0c87d2b351b6eac7b64481",
+  "thumbnailFrame": 962,
+  "scenes": [
+    {
+      "beatId": "A-window",
+      "startFrame": 0,
+      "endFrame": 344
+    },
+    {
+      "beatId": "B-lamp",
+      "startFrame": 344,
+      "endFrame": 983
+    }
+  ],
+  "anchors": [
+    {
+      "path": "shots[0].actors[0].clips[0].start",
+      "anchor": "she came home after midnight",
+      "word": "she",
+      "ms": 1590,
+      "frame": 48
+    },
+    {
+      "path": "shots[0].actors[0].clips[0].end",
+      "anchor": "was already on",
+      "word": "already",
+      "ms": 7460,
+      "frame": 224
+    },
+    {
+      "path": "shots[0].actors[0].clips[1].start",
+      "anchor": "was already on",
+      "word": "already",
+      "ms": 7460,
+      "frame": 224
+    },
+    {
+      "path": "shots[0].actors[0].clips[2].start",
+      "anchor": "She thought she kept",
+      "word": "thought",
+      "ms": 9280,
+      "frame": 278
+    },
+    {
+      "path": "shots[0].camera[1].frame",
+      "anchor": "she came home after midnight",
+      "word": "after",
+      "ms": 2550,
+      "frame": 77
+    },
+    {
+      "path": "shots[0].camera[2].frame",
+      "anchor": "was already on",
+      "word": "on.",
+      "ms": 8440,
+      "frame": 253
+    },
+    {
+      "path": "shots[1].start",
+      "anchor": "She never did",
+      "word": "She",
+      "ms": 11480,
+      "frame": 344
+    },
+    {
+      "path": "shots[1].actors[0].clips[0].start",
+      "anchor": "small feet crossed",
+      "word": "feet",
+      "ms": 14930,
+      "frame": 448
+    },
+    {
+      "path": "shots[1].actors[0].clips[0].end",
+      "anchor": "a small hand found",
+      "word": "hand",
+      "ms": 17580,
+      "frame": 527
+    },
+    {
+      "path": "shots[1].actors[0].clips[1].start",
+      "anchor": "a small hand found",
+      "word": "hand",
+      "ms": 17580,
+      "frame": 527
+    },
+    {
+      "path": "shots[1].actors[0].clips[2].start",
+      "anchor": "found the switch",
+      "word": "found",
+      "ms": 17900,
+      "frame": 537
+    },
+    {
+      "path": "shots[1].actors[0].clips[2].end",
+      "anchor": "found the switch",
+      "word": "switch,",
+      "ms": 18820,
+      "frame": 565
+    },
+    {
+      "path": "shots[1].actors[0].clips[3].start",
+      "anchor": "found the switch",
+      "word": "switch,",
+      "ms": 18820,
+      "frame": 565
+    },
+    {
+      "path": "shots[1].actors[1].clips[0].start",
+      "anchor": "Tonight, she came home early",
+      "word": "came",
+      "ms": 22720,
+      "frame": 682
+    },
+    {
+      "path": "shots[1].actors[1].clips[0].end",
+      "anchor": "his hand still on the lamp",
+      "word": "still",
+      "ms": 25850,
+      "frame": 776
+    },
+    {
+      "path": "shots[1].actors[1].clips[1].start",
+      "anchor": "his hand still on the lamp",
+      "word": "still",
+      "ms": 25850,
+      "frame": 776
+    },
+    {
+      "path": "shots[1].actors[1].clips[2].start",
+      "anchor": "She knelt beside him",
+      "word": "knelt",
+      "ms": 27730,
+      "frame": 832
+    },
+    {
+      "path": "shots[1].actors[1].clips[2].end",
+      "anchor": "and covered his hand",
+      "word": "covered",
+      "ms": 29620,
+      "frame": 889
+    },
+    {
+      "path": "shots[1].actors[1].clips[3].start",
+      "anchor": "and covered his hand",
+      "word": "covered",
+      "ms": 29620,
+      "frame": 889
+    },
+    {
+      "path": "shots[1].actors[1].clips[3].end",
+      "anchor": "with hers",
+      "word": "hers.",
+      "ms": 31560,
+      "frame": 947
+    },
+    {
+      "path": "shots[1].actors[1].clips[4].start",
+      "anchor": "with hers",
+      "word": "hers.",
+      "ms": 31560,
+      "frame": 947
+    },
+    {
+      "path": "shots[1].doors.hall[0].frame",
+      "anchor": "small feet crossed",
+      "word": "small",
+      "ms": 14610,
+      "frame": 438
+    },
+    {
+      "path": "shots[1].doors.hall[1].frame",
+      "anchor": "small feet crossed",
+      "word": "crossed",
+      "ms": 15250,
+      "frame": 458
+    },
+    {
+      "path": "shots[1].doors.front[0].frame",
+      "anchor": "Tonight, she came home early",
+      "word": "Tonight,",
+      "ms": 21670,
+      "frame": 650
+    },
+    {
+      "path": "shots[1].doors.front[1].frame",
+      "anchor": "Tonight, she came home early",
+      "word": "came",
+      "ms": 22720,
+      "frame": 682
+    },
+    {
+      "path": "shots[1].lights.lamp[0].frame",
+      "anchor": "found the switch",
+      "word": "switch,",
+      "ms": 18820,
+      "frame": 565
+    },
+    {
+      "path": "shots[1].lights.lamp[1].frame",
+      "anchor": "found the switch",
+      "word": "switch,",
+      "ms": 19020,
+      "frame": 571
+    },
+    {
+      "path": "shots[1].lights.lampPool[0].frame",
+      "anchor": "found the switch",
+      "word": "switch,",
+      "ms": 18820,
+      "frame": 565
+    },
+    {
+      "path": "shots[1].lights.lampPool[1].frame",
+      "anchor": "found the switch",
+      "word": "switch,",
+      "ms": 19080,
+      "frame": 572
+    },
+    {
+      "path": "shots[1].camera[0].frame",
+      "anchor": "She never did",
+      "word": "She",
+      "ms": 11480,
+      "frame": 344
+    },
+    {
+      "path": "shots[1].camera[1].frame",
+      "anchor": "Tonight, she came home early",
+      "word": "Tonight,",
+      "ms": 21670,
+      "frame": 650
+    },
+    {
+      "path": "shots[1].camera[2].frame",
+      "anchor": "Tonight, she came home early",
+      "word": "early.",
+      "ms": 23830,
+      "frame": 715
+    },
+    {
+      "path": "shots[1].camera[3].frame",
+      "anchor": "She knelt beside him",
+      "word": "knelt",
+      "ms": 27930,
+      "frame": 838
+    },
+    {
+      "path": "shots[1].camera[4].frame",
+      "anchor": "with hers",
+      "word": "hers.",
+      "ms": 32060,
+      "frame": 962
+    },
+    {
+      "path": "thumbnail",
+      "anchor": "with hers",
+      "word": "hers.",
+      "ms": 32060,
+      "frame": 962
+    }
+  ]
+}
