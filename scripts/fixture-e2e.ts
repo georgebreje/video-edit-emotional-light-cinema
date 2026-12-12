@@ -1,5 +1,5 @@
 // npm run fixture:e2e [-- --full] [-- --asr whisper]
-// End-to-end M4 check on the FIXTURE episode: offline fixture voice → align → timeline → render → package → QA.
+// End-to-end check on the FIXTURE episode: offline fixture voice, then the single build command (CONTINUE).
 // Default renders the 540×960 preview; --full renders the 1080×1920 final + thumbnail. Outputs in out/fixture/EP-FIXTURE/.
 // --asr whisper transcribes the fixture voice with local Whisper (+ signal timing correction) instead of using the
 // synthesizer's timings, then compares every word start with that ground truth (timing-check.json).
@@ -28,7 +28,8 @@ console.log(`FIXTURE voice: ${voice.words.length} words (${voice.source})`);
 
 const run = (script: string, ...extra: string[]) =>
   execFileSync(process.execPath, [path.resolve("node_modules/tsx/dist/cli.mjs"), script, "EP-FIXTURE", "--dir", DIR, "--audio", audio, ...extra], { stdio: "inherit" });
-run("scripts/align.ts", "--asr", whisper ? "whisper" : `fixture:${timings}`);
+// The whole of CONTINUE in one command (npm run build): voice → validate → align → timeline → mix → typecheck → render → qa → package.
+run("scripts/build.ts", "--asr", whisper ? "whisper" : `fixture:${timings}`, ...(full ? [] : ["--preview"]));
 if (whisper) {
   const truth = alignWords(scriptWords(fs.readFileSync(path.join(DIR, "script.txt"), "utf8")), voice.words).words;
   const got = readJson<{ words: { i: number; text: string; startMs: number | null; edges?: { start: string } }[] }>(path.join(DIR, "alignment.json")).words;
@@ -39,6 +40,3 @@ if (whisper) {
   writeJson(path.join(DIR, "timing-check.json"), check);
   console.log(`timing vs ground truth: all ${JSON.stringify(check.all)}, pause edges ${JSON.stringify(check.pauseEdges)}, inner ${JSON.stringify(check.innerEdges)}`);
 }
-run("scripts/timeline.ts");
-run("scripts/render-episode.ts", ...(full ? [] : ["--draft"]));
-run("scripts/qa.ts", ...(full ? [] : ["--draft"]));

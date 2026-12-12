@@ -18,10 +18,18 @@
     "validate": "tsx scripts/validate.ts",
     "align": "tsx scripts/align.ts",
     "timeline": "tsx scripts/timeline.ts",
+    "mix": "tsx scripts/mix.ts",
     "render:episode": "tsx scripts/render-episode.ts",
     "qa": "tsx scripts/qa.ts",
     "fixture:e2e": "tsx scripts/fixture-e2e.ts",
-    "whisper:install": "tsx scripts/whisper-install.ts"
+    "whisper:install": "tsx scripts/whisper-install.ts",
+    "status": "tsx scripts/status.ts",
+    "episode:start": "tsx scripts/episode-start.ts",
+    "episode:await-voice": "tsx scripts/episode-await-voice.ts",
+    "animatic": "tsx scripts/animatic.ts",
+    "build": "tsx scripts/build.ts",
+    "episode:approve": "tsx scripts/episode-owner.ts approve",
+    "episode:published": "tsx scripts/episode-owner.ts published"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.3.1",

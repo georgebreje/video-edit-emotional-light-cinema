@@ -75,6 +75,8 @@ export interface FilmSpec {
   durationFrames: number;
   /** True for engine fixtures/benchmarks: never production narration. */
   fixture?: boolean;
+  /** True for the ANIMATIC: word times are estimates. Renders a visible label; final render, QA and packaging refuse it. */
+  estimated?: boolean;
   shots: ShotSpec[];
   captions?: CaptionCue[];
   /** Caption block top (px). Chosen per episode to stay inside the safe area and clear of the actors. */

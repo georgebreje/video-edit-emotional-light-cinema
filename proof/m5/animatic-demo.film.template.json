@@ -1,0 +1,29 @@
+{
+  "id": "EP-ANIMATIC-DEMO",
+  "captionTop": 300,
+  "thumbnail": { "spoken": "someone had waited", "word": "waited", "edge": "end" },
+  "shots": [
+    {
+      "id": "a-room",
+      "environment": "LivingRoom",
+      "start": 0,
+      "actors": [
+        { "id": "mother", "kind": "mother", "x": 380, "facing": 1, "clips": [
+          { "motion": "idle", "start": 0 },
+          { "motion": "walk", "start": { "spoken": "He never asked why", "word": "asked" }, "end": { "spoken": "Years later", "edge": "before" }, "params": { "toX": 620 } }
+        ] }
+      ]
+    },
+    {
+      "id": "b-door",
+      "environment": "FrontDoor",
+      "start": { "spoken": "Years later", "edge": "before" },
+      "actors": [
+        { "id": "father", "kind": "father", "x": -60, "facing": 1, "clips": [
+          { "motion": "walk", "start": { "spoken": "Years later", "edge": "before" }, "end": { "spoken": "and stopped", "word": "stopped" }, "params": { "toX": 450 } },
+          { "motion": "stop", "start": { "spoken": "and stopped", "word": "stopped" } }
+        ] }
+      ]
+    }
+  ]
+}

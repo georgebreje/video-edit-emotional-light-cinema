@@ -8,7 +8,7 @@ import { LivingRoomView } from "../env/views/LivingRoomView";
 import { ActorState, ShotState, evaluateShot, shotAt } from "../scene/evaluate";
 import { FilmSpec } from "../scene/spec";
 import { CharacterLayer, CharacterLayerView } from "./Character";
-import { Captions } from "./Captions";
+import { CAPTION_FONT, Captions } from "./Captions";
 import { GroundShadow } from "./Light";
 import { shadeFor } from "./lighting";
 import { Briefcase } from "./Props";
@@ -132,6 +132,22 @@ export const FilmView: React.FC<{ film: FilmSpec; captionTop?: number }> = ({ fi
         ) : null}
       </svg>
       <Captions cues={film.captions ?? []} frame={frame} top={film.captionTop ?? captionTop} />
+      {film.estimated ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 90,
+            top: 110,
+            fontFamily: CAPTION_FONT,
+            fontSize: 34,
+            fontStyle: "italic",
+            color: PALETTE.ivory,
+            opacity: 0.8,
+          }}
+        >
+          animatic · estimated timing, not the voice
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

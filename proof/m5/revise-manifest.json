@@ -1,0 +1,202 @@
+{
+  "id": "EP-FIXTURE",
+  "title": null,
+  "topic": null,
+  "status": "BLOCKED",
+  "createdAt": "2026-12-12T19:34:03.176Z",
+  "updatedAt": "2026-12-12T19:42:09.302Z",
+  "fixture": true,
+  "scriptSha256": null,
+  "audioSha256": "3aed318f9179286fabce26fa8c859db62a4f091af4cf6facdf6ed898e80fc2aa",
+  "audioDurationMs": 13280,
+  "alignmentProvider": "FIXTURE System.Speech SpeakProgress (synthesizer word starts; ends derived)",
+  "fps": 30,
+  "version": 2,
+  "lastSuccessfulStage": "validate",
+  "blocker": "align: transcript matches 63.6% of script words (< 95%)",
+  "nextAction": "fix the blocker, then run: npm run build -- EP-FIXTURE (blocker: align: transcript matches 63.6% of script words (< 95%))",
+  "outputs": {
+    "final.mp4": "out/m5-proof/EP-FIXTURE-revise/final.mp4",
+    "thumbnail.png": "out/m5-proof/EP-FIXTURE-revise/thumbnail.png",
+    "captions.json": "out/m5-proof/EP-FIXTURE-revise/captions.json",
+    "captions.srt": "out/m5-proof/EP-FIXTURE-revise/captions.srt",
+    "timeline.json": "out/m5-proof/EP-FIXTURE-revise/timeline.json",
+    "quality-report.md": "out/m5-proof/EP-FIXTURE-revise/quality-report.md",
+    "alignment-report.md": "out/m5-proof/EP-FIXTURE-revise/alignment-report.md"
+  },
+  "qa": {
+    "automated": "PASS",
+    "visualReview": "PENDING (agent must inspect contact sheet and phone frames; record findings)",
+    "listeningReview": "PENDING owner playback",
+    "report": "out/m5-proof/EP-FIXTURE-revise/quality-report.md"
+  },
+  "ownerApproval": {
+    "approved": false,
+    "at": null,
+    "note": null
+  },
+  "publication": {
+    "urls": [],
+    "confirmedAt": null
+  },
+  "stages": {
+    "timeline": {
+      "key": "0d40517dd89a5388bc1811f3aa28fd11070c1a8eb771322f1519d82f4228bc0d",
+      "completedAt": "2026-12-12T19:39:28.542Z",
+      "outputs": [
+        "out/m5-proof/EP-FIXTURE-revise/film.json",
+        "out/m5-proof/EP-FIXTURE-revise/timeline.json"
+      ]
+    },
+    "mix": {
+      "key": "db10e06e94cb6701c89b1d4e53fbd740c08757985ed63e849d083f287ae85ece",
+      "completedAt": "2026-12-12T19:39:30.003Z",
+      "outputs": [
+        "out/m5-proof/EP-FIXTURE-revise/build/narration.norm.wav",
+        "out/m5-proof/EP-FIXTURE-revise/build/mix.json"
+      ]
+    },
+    "typecheck": {
+      "key": "5e34b65432b4ae291c6f53f89a889d5b999b3b60d4bdde86d610f2ce44ec8580",
+      "completedAt": "2026-12-12T19:39:36.676Z",
+      "outputs": []
+    },
+    "render": {
+      "key": "ee3d95d1b82be631c2029ba2c9491541717e239f8e5edfdc95cc9a996432f64e",
+      "completedAt": "2026-12-12T19:41:23.780Z",
+      "outputs": [
+        "out/m5-proof/EP-FIXTURE-revise/final.mp4",
+        "out/m5-proof/EP-FIXTURE-revise/thumbnail.png"
+      ]
+    },
+    "qa": {
+      "key": "dfdaf321ae626fb0783c2c84e6f7dff57412b7efb00cceabbcc9da9910efb565",
+      "completedAt": "2026-12-12T19:41:33.693Z",
+      "outputs": [
+        "out/m5-proof/EP-FIXTURE-revise/qa.json",
+        "out/m5-proof/EP-FIXTURE-revise/quality-report.md"
+      ]
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-12T19:34:03.176Z",
+      "status": "DRAFT",
+      "note": "episode created"
+    },
+    {
+      "at": "2026-12-12T19:34:03.182Z",
+      "status": "AWAITING_VOICE",
+      "note": "test folder: manifest created by build"
+    },
+    {
+      "at": "2026-12-12T19:34:03.199Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:34:08.136Z",
+      "status": "ANIMATING",
+      "note": "stage timeline"
+    },
+    {
+      "at": "2026-12-12T19:34:10.537Z",
+      "status": "RENDERING",
+      "note": "stage mix"
+    },
+    {
+      "at": "2026-12-12T19:36:41.765Z",
+      "status": "QA",
+      "note": "stage qa"
+    },
+    {
+      "at": "2026-12-12T19:36:56.839Z",
+      "status": "REVIEW_REQUIRED",
+      "note": "FIXTURE run complete (engine test, never READY)"
+    },
+    {
+      "at": "2026-12-12T19:37:40.181Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:37:41.405Z",
+      "status": "ANIMATING",
+      "note": "stage timeline (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:37:41.412Z",
+      "status": "RENDERING",
+      "note": "stage mix (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:37:49.460Z",
+      "status": "QA",
+      "note": "stage qa (fresh, skipped)"
+    },
+    {
+      "at": "2026-12-12T19:37:49.486Z",
+      "status": "REVIEW_REQUIRED",
+      "note": "FIXTURE run complete (engine test, never READY)"
+    },
+    {
+      "at": "2026-12-12T19:39:25.894Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:39:27.698Z",
+      "status": "ANIMATING",
+      "note": "stage timeline"
+    },
+    {
+      "at": "2026-12-12T19:39:28.545Z",
+      "status": "RENDERING",
+      "note": "stage mix"
+    },
+    {
+      "at": "2026-12-12T19:41:23.809Z",
+      "status": "QA",
+      "note": "stage qa"
+    },
+    {
+      "at": "2026-12-12T19:41:33.707Z",
+      "status": "REVIEW_REQUIRED",
+      "note": "FIXTURE run complete (engine test, never READY)"
+    },
+    {
+      "at": "2026-12-12T19:41:52.809Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:41:53.687Z",
+      "status": "BLOCKED",
+      "note": "stage validate failed"
+    },
+    {
+      "at": "2026-12-12T19:41:56.455Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:41:57.290Z",
+      "status": "BLOCKED",
+      "note": "stage validate failed"
+    },
+    {
+      "at": "2026-12-12T19:42:07.505Z",
+      "status": "ALIGNING",
+      "note": "stage voice"
+    },
+    {
+      "at": "2026-12-12T19:42:09.302Z",
+      "status": "BLOCKED",
+      "note": "stage align failed"
+    }
+  ],
+  "buildOptions": {
+    "audio": "out/m5-proof/EP-FIXTURE-revise/voiceover.FIXTURE.wav",
+    "asr": "fixture:out/m5-proof/EP-FIXTURE-revise/asr.FIXTURE.json"
+  }
+}

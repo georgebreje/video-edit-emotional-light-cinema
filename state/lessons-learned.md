@@ -25,3 +25,11 @@ Record actual observed results only.
 - whisper.cpp token timestamps get the words right but not the pauses: the word after a pause starts where the previous word ended (up to 1.2 s off on the fixture). Never anchor or cut on raw Whisper times; `align` corrects them from measured pauses (`src/pipeline/refine.ts`).
 - Pause edges are reliable after correction (≤ 60 ms on fixtures); boundaries inside continuous speech are only placed (worst 190 ms). Anchor exact gestures to pauses.
 - whisper.cpp runs from its own folder: pass absolute paths. The PowerShell stdin trick needs single-line string literals.
+
+## 2026-12-12 — Milestone 5
+- **Key options the way the user can spell them.** A file path in an option (`--asr fixture:<path>`) made the align stage stale when written relative instead of absolute. Normalise paths in keys, and hash the file itself as an input.
+- **Checks inside a pipeline must not block on files the next stage rebuilds.** `validate` refused stale alignment before `align` could re-run; build now validates inputs only.
+- **Mixing fixed frame numbers with word anchors ties staging to one voice's pace.** At another pace clips overlap. Anchor key actions to words; keep fixed frames for the opening only.
+- **Manifests are evidence: keep paths repo-relative.** Absolute paths leaked the user folder into the records.
+- A pipe that closes early (`| head`) kills a Node CLI with EPIPE mid-run; capture to a file instead when the run matters.
+

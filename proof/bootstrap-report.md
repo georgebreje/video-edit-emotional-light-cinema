@@ -19,8 +19,8 @@ Date: 2026-12-10. Platform: Windows 10 (10.0.19045), Git Bash/PowerShell.
 Pinned dependencies (exact versions, `package-lock.json` committed): remotion / @remotion/cli / @remotion/renderer / @remotion/bundler 4.0.549, react / react-dom 19.3.1, typescript 5.9.3, vitest 5.1.2, tsx 4.23.15, @types/node 24.19.4, @types/react 19.3.3, @fontsource/eb-garamond 5.3.1.
 `npm install` reported 0 vulnerabilities. npm 11 blocked esbuild's postinstall script; it was **not** approved because esbuild works without it (verified: `esbuild 0.28.1` transform OK, native binary present via `@esbuild/win32-x64`).
 
-## Licensing (owner must confirm)
-- **Remotion** (LICENSE.md, main branch): free for individuals, for-profit organisations with **up to 3 employees**, non-profits, and evaluation; commercial videos allowed under the free licence. Larger companies need a Company License. *Assumption recorded: the owner qualifies for the free licence. Please confirm.* LICENSE.md notes the terms change slightly in Remotion 5.0 (not reviewed; we use 4.0.549).
+## Licensing (owner confirmed 2026-12-12)
+- **Remotion** (LICENSE.md, main branch): free for individuals, for-profit organisations with **up to 3 employees**, non-profits, and evaluation; commercial videos allowed under the free licence. Larger companies need a Company License. **Confirmed by the owner on 2026-12-12:** the owner qualifies for the free licence. LICENSE.md notes the terms change slightly in Remotion 5.0 (not reviewed; we use 4.0.549).
 - **Font**: EB Garamond (SIL OFL 1.1), bundled locally via npm. Fallback chain: Georgia → Times New Roman → serif. Font load was verified programmatically during a render: browser log `[font] EB Garamond loaded=true` (no substitution).
 - No music, voices or third-party images are used. All visuals are original vector drawings made in code.
 
@@ -162,5 +162,59 @@ Inspected `proof/m4/contact-sheet.png` and the 300 px phone frames in `proof/m4/
 - **No real narration yet.** The fixture voice (Windows David) is robotic and its word ends are derived (next word start, clipped at measured silences). Its timings come from the synthesizer, not from ASR. Real ElevenLabs narration with breaths and natural pauses is first tested at the first CONTINUE or with an owner sample.
 - Not listened to by the agent: the agent measured the audio but cannot hear it.
 - Voice-over-bed check is N/A: the mix is narration only (no music/ambience/SFX).
-- The animatic (estimated timings), the single build command, START/CONTINUE state transitions and the platform text files are Milestone 5.
+- The animatic (estimated timings), the single build command, START/CONTINUE state transitions and the platform text files were built in Milestone 5 (below).
 - Scripts must run from the repo root (they resolve `src/index.ts` and `schemas/` relative to it). An attempt from another folder fails with a clear ENOENT.
+
+## Milestone 5: resumable START / CONTINUE workflow (2026-12-12)
+Status: **implemented and verified on the FIXTURE voice and on test folders.** No production episode exists yet: `episode:start` refuses until the engine is ENGINE_READY, which needs the owner's visual approval of the benchmark. Real narration QA is still pending until the first CONTINUE.
+
+Owner decisions recorded first: the Remotion free licence applies (confirmed by the owner); benchmark/example concepts do not count for the setting rule, so FrontDoor and LivingRoom may be reused (WORKFLOW.md A1, checked by `episode:await-voice`).
+
+### What was built
+| Piece | Where | What it does |
+|---|---|---|
+| Episode state machine | `src/pipeline/episode-state.ts` | DRAFT → AWAITING_VOICE → ALIGNING → ANIMATING → RENDERING → QA → REVIEW_REQUIRED/BLOCKED → READY → PUBLISHED. Illegal moves throw (e.g. QA → READY; READY only from REVIEW_REQUIRED by owner approval). Manifest shape per `templates/episode-manifest.md`, with history |
+| State on disk | `scripts/lib/state.ts` | `episodes/<id>/manifest.json` + mirror into `state/production-state.json` for the active episode (atomic writes). Test/fixture folders never touch production state. `nextAction` is derived from the status |
+| Stage runner | `scripts/lib/pipeline.ts` | Runs stages in order, stops at the first failure. A stage is skipped when the hash of its inputs (files, options, code) is unchanged and its outputs exist. Upstream outputs are downstream inputs, so a change re-runs exactly the dependent stages. Failure kinds: blocked, awaiting-voice, incomplete |
+| CONTINUE stages | `scripts/lib/stages.ts` | voice (exists, decodes, > 1 s) → validate (inputs only) → align → timeline → mix → typecheck → render → qa → package (deliverables: files present, QA PASS for this exact final, social copy present, per-platform, YouTube title + description, ≤ 5 hashtags, no placeholders) |
+| Phase A gate | `src/pipeline/start-check.ts`, `scripts/episode-await-voice.ts` | idea.md (hook, payoff, direction), script rules (45–85 words, no labels/brackets/markup), storyboard schema + verbatim anchors + registered motions/environments, template anchors, structure resolved against estimated timings, concept registry (active, scored, 2 rejected, novelty rules incl. the owner's setting decision) |
+| Animatic | `src/pipeline/estimate.ts`, `scripts/lib/animatic.ts`, `scripts/animatic.ts` | Syllable-based estimated timings (~130 wpm) → `*.ANIMATIC-ESTIMATED.*` files and a silent 540×960 MP4 with a visible "animatic · estimated timing, not the voice" label. `film.estimated`/`timeline.estimated` are refused by render:episode and QA |
+| Mix stage | `scripts/mix.ts`, `scripts/lib/mix.ts` | Narration loudnorm as its own stage (`build/mix.json` records the voice hash); render reuses it while the voice is unchanged |
+
+Commands (verified in `package.json`; run from the repo root):
+- `npm run status [-- EP-xxx]`: STATUS (engine, episode, blocker, fresh/stale stages, next action).
+- `npm run episode:start [-- --topic "..."]`: START step 1 (one active episode; shows the active one instead of creating another).
+- `npm run episode:await-voice -- EP-xxx`: START gate → AWAITING_VOICE; prints the script verbatim, the exact voice path and the voice direction.
+- `npm run animatic -- EP-xxx`: optional estimated-timing draft (review only).
+- `npm run build -- EP-xxx [--preview] [--force]`: CONTINUE, the single build command (also takes the align/timeline flags). Exit 0 done, 1 blocked, 2 waiting for the voice, 3 deliverables to write.
+- `npm run qa -- EP-xxx [--draft]`: the single QA command (also run by build).
+- `npm run episode:approve -- EP-xxx [--note "..."]` / `npm run episode:published -- EP-xxx --url <link>`: owner decisions only.
+- `npm run mix` and `npm run validate -- EP-xxx [--inputs]` remain usable on their own.
+
+### Automated results (actual)
+`npm run check` → typecheck exit 0; **69/69 tests passed** (10 files). New: `tests/workflow.test.ts` (19): transitions, history, episode numbering; runner (first run, repeated run skips all, changed input re-runs only downstream, deleted output re-runs, stop at first failure keeps upstream records, missing voice is awaiting-voice); phase A gate (script, storyboard, template anchors, concept novelty incl. the owner's setting decision and a refused reuse by a real episode); estimates (ordered, punctuation pauses, 110–165 wpm); render:episode refusing an estimated timeline (CLI); deliverables; **CONTINUE without a voice file via the CLI, twice** (exit 2, AWAITING_VOICE, nothing derived written).
+
+Real runs (logs in `proof/m5/logs/`, render progress lines removed, absolute paths shown as `<repo>`):
+| # | Scenario | Result |
+|---|---|---|
+| 00 | CONTINUE with no voice file, twice | Both stop at `voice`, exit 2, status AWAITING_VOICE, exact path printed, no stage records, no derived files |
+| 01 | `npm run fixture:e2e` (preview through build) | All 9 stages ran; all automated preview QA checks passed; status ANIMATING (inspect preview); 1 m 30 s (render 57 s) |
+| 02 | Repeat with the timings path spelled relative | **Bug found:** align re-ran because the `--asr fixture:<path>` string differed. Fixed: the path is keyed repo-relative and the timings file is an input |
+| 03 | Staging change only (`captionTop` 300 → 320) | align, mix, typecheck skipped; timeline, render, qa re-ran |
+| 04 | `npm run fixture:e2e -- --full` | All stages ran; all automated QA checks passed; package OK (FIXTURE: media only); REVIEW_REQUIRED with "never READY"; 3 m 22 s (render 132 s) |
+| 05 | Repeated CONTINUE on the final | "nothing to do", 2.9 s; final.mp4 SHA-256 `5003c1ee…` unchanged, no versions/ entry |
+| 06 | STATUS | Every keyed stage fresh, voice present, QA PASS, visual/listening pending |
+| 07–08 | Script revised so a template anchor disappears ("His son" removed), twice | Stops at validate with the beat path and phrase; BLOCKED; no timings invented |
+| 09 | Script revised, anchors kept, voice no longer matches | align: 63.6 % < 95 % → STOP; BLOCKED; alignment report lists the words |
+| 10 | Animatic on a 60-word demo script | 783 frames (26.1 s estimated), 7 anchors, silent 540×960, 50 s; label visible (`proof/m5/animatic-f0120.png`) |
+| 11 | QA code changed | only typecheck and qa re-ran (no re-render) |
+| 12 | START gates | `episode:start` refuses (engine not ENGINE_READY); `episode:await-voice` on a folder without idea/storyboard/concept lists all 3 problems |
+
+Also found and fixed during M5: `validate` inside build failed on stale derived files that `align` was about to rebuild (now `--inputs`); manifests stored absolute output paths (now repo-relative); the phase A gate treats errors that only depend on estimated timing (cut inside a word, clips overlapping at the estimated pace) as warnings, since the real voice decides.
+
+### Not verified / limitations (honest)
+- **No production episode yet.** `episode:start` and a passing `episode:await-voice` on a real EP-001 run at the first START; the passing gate is covered by unit tests, not by a CLI run on a registered concept.
+- One added word in a 27-word script (96.3 %) passes the 95 % threshold by design. QA now lists unmatched words as INFO; the caption still shows the unspoken word.
+- The fixture template mixes fixed frames with anchors tuned to the fixture voice, so its animatic does not resolve (clips overlap at the estimated pace). Production templates should anchor key actions to words.
+- `episode:approve` / `episode:published` were not run (no approvable episode exists; a FIXTURE episode is refused by design).
+- Visual review of the M5 fixture renders was not repeated: frames are identical in content to M4 apart from the caption position in run 03.

@@ -45,7 +45,7 @@ const main = async () => {
   const alignSha = crypto.createHash("sha256").update(fs.readFileSync(p.alignment)).digest("hex");
   if (timeline.alignmentSha256 !== alignSha) stale.push("alignment.json changed after timeline");
   check("inputs not stale (script/audio/alignment hashes)", stale.length === 0, stale.join("; ") || "hashes match", "match");
-  check("timeline uses real alignment (not estimated)", !timeline.estimated, String(timeline.estimated), "false");
+  check("timeline uses real alignment (not estimated)", !timeline.estimated && !film.estimated, `timeline ${timeline.estimated}, film ${film.estimated ?? false}`, "false");
   if (alignment.fixture) info("voice source", `FIXTURE (${alignment.provider}); engine test only, never READY`);
 
   // ---- container / streams
@@ -84,6 +84,9 @@ const main = async () => {
 
   // ---- narration and hook
   check("intelligibility (transcript vs script)", alignment.matchRatio >= alignment.minMatch, `${(alignment.matchRatio * 100).toFixed(1)}%`, `≥ ${(alignment.minMatch * 100).toFixed(0)}%`);
+  // Under the threshold a few script words may be unheard: they still appear in the captions, without a time of their own.
+  const unheard = alignment.words.filter((w) => w.status !== "match").map((w) => `${w.text}${w.heard ? ` (heard "${w.heard}")` : " (not heard)"}`);
+  info("script words not matched in the voice (captions still show them)", unheard.length ? unheard.join(", ") : "none", "listed for review");
   const onset = ob?.startMs ?? Infinity;
   const firstAction = Math.min(...film.shots.flatMap((s) => s.actors.flatMap((x) => x.clips.map((c) => c.start))), Infinity);
   if (onset <= 3000) check("hook: first word within 3 s (measured from the signal)", true, `speech onset ${onset} ms`, "≤ 3000 ms");
