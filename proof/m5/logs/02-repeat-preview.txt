@@ -1,0 +1,60 @@
+CONTINUE EP-FIXTURE (preview 540×960)
+> voice
+voice: out/fixture/EP-FIXTURE/voiceover.FIXTURE.wav, 13.28 s
+> validate
+  OK   out/fixture/EP-FIXTURE/captions.json matches schemas/captions.schema.json
+  OK   out/fixture/EP-FIXTURE/timeline.json matches schemas/timeline.schema.json
+  OK   film.json structure valid
+VALID
+> align
+audio: pcm_s16le 16000 Hz 1 ch, 13.28 s; speech 180–12240 ms
+match 100.0% (0 substituted, 0 missing, 0 extra); 6 captions
+wrote out/fixture/EP-FIXTURE/alignment.json, out/fixture/EP-FIXTURE/captions.json, out/fixture/EP-FIXTURE/captions.srt, out/fixture/EP-FIXTURE/alignment-report.md
+> timeline
+timeline: 423 frames (14.10 s = audio 13280 ms + hold 800 ms), 2 shots, 8 anchors, 6 captions, thumbnail @358
+wrote out/fixture/EP-FIXTURE/film.json, out/fixture/EP-FIXTURE/timeline.json
+= mix: fresh, skipped
+= typecheck: fresh, skipped
+> render-preview
+reusing out/fixture/EP-FIXTURE/build/narration.norm.wav (mix.json matches the voice file)
+wrote out/fixture/EP-FIXTURE/preview.mp4 in 81.9 s
+> qa-preview
+  OK   schemas valid (timeline, captions): valid (0 errors)
+  OK   film.json structure (shots tile, refs resolve, captions ordered ≤2 lines): valid (0 errors)
+  OK   inputs not stale (script/audio/alignment hashes): hashes match (match)
+  OK   timeline uses real alignment (not estimated): timeline false, film false (false)
+  INFO voice source: FIXTURE (FIXTURE System.Speech SpeakProgress (synthesizer word starts; ends derived)); engine test only, never READY (—)
+  OK   video codec h264 yuv420p: h264 yuv420p (h264 yuv420p)
+  OK   resolution 540×960: 540×960 (540×960)
+  OK   frame rate 30/1: 30/1 (30/1)
+  OK   frame count = timeline: 423 (423)
+  OK   duration within 1 frame + codec tolerance: 14.100 s (14.100 s ± 0.100)
+  OK   AAC audio track present: aac (aac)
+  OK   audio not silent: peak -7.4 dBFS (> -30 dBFS)
+  OK   integrated loudness: -16.0 LUFS (-16 ± 1 LUFS)
+  OK   true peak: -3.4 dBTP (≤ -1.0 dBTP)
+  INFO loudness range: 2.3 LU (—)
+  OK   voice sync by cross-correlation (max offset): 0 ms over 3 windows [0.18s:0, 4.18s:0, 8.18s:0] (≤ 33 ms)
+  OK   correlation strength (packaged audio is the source voice): 0.67 (≥ 0.50)
+  INFO voice over bed: N/A: the mix is narration only (no music, ambience or SFX) (—)
+  OK   final hold is silent (no speech after the audio ends): -240.0 dBFS (< -50 dBFS)
+  OK   intelligibility (transcript vs script): 100.0% (≥ 95%)
+  OK   hook: first word within 3 s (measured from the signal): speech onset 180 ms (≤ 3000 ms)
+  OK   no caption ends on a weak word: none (none)
+  OK   caption lines ≤ max characters: 0 long lines (≤ 28 chars)
+  OK   caption cues ordered, non-overlapping, inside the film: 6 cues (ordered)
+  OK   SRT matches caption cues: 6 SRT cues (6)
+  OK   no placeholder/debug text in captions: none (none)
+  OK   captions say exactly the script words: 26 words (26 script words)
+  OK   caption block inside safe area: top 300px, bottom ≈ 438px (y 220..1500)
+  OK   no flashes/pops outside planned cuts: max 27.13 @155 (luma diff ≤ 8 except at cuts)
+  INFO longest still run: 13 frames (—)
+  INFO phone-size frames (300 px) for visual review: 5 in out/fixture/EP-FIXTURE/qa/phone-preview (—)
+ALL AUTOMATED CHECKS PASSED (visual + listening review still pending)
+
+EP-FIXTURE: ANIMATING (ran voice, validate, align, timeline, render-preview, qa-preview; skipped mix, typecheck)
+next: inspect out/fixture/EP-FIXTURE/qa/contact-sheet-preview.png and out/fixture/EP-FIXTURE/qa/phone-preview/, repair if needed, then run: npm run build -- EP-FIXTURE
+
+real	1m55.218s
+user	0m0.121s
+sys	0m0.368s

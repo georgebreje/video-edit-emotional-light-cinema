@@ -194,7 +194,7 @@ Commands (verified in `package.json`; run from the repo root):
 ### Automated results (actual)
 `npm run check` → typecheck exit 0; **69/69 tests passed** (10 files). New: `tests/workflow.test.ts` (19): transitions, history, episode numbering; runner (first run, repeated run skips all, changed input re-runs only downstream, deleted output re-runs, stop at first failure keeps upstream records, missing voice is awaiting-voice); phase A gate (script, storyboard, template anchors, concept novelty incl. the owner's setting decision and a refused reuse by a real episode); estimates (ordered, punctuation pauses, 110–165 wpm); render:episode refusing an estimated timeline (CLI); deliverables; **CONTINUE without a voice file via the CLI, twice** (exit 2, AWAITING_VOICE, nothing derived written).
 
-Real runs (logs in `proof/m5/logs/`, render progress lines removed, absolute paths shown as `<repo>`):
+Real runs (logs in `proof/m5/logs/*.txt`, render progress lines removed, absolute paths shown as `<repo>`):
 | # | Scenario | Result |
 |---|---|---|
 | 00 | CONTINUE with no voice file, twice | Both stop at `voice`, exit 2, status AWAITING_VOICE, exact path printed, no stage records, no derived files |

@@ -1,0 +1,15 @@
+EP-FIXTURE is REVIEW_REQUIRED and every stage is fresh: nothing to do (no re-render).
+  always    voice
+  always    validate
+  fresh     align
+  fresh     timeline
+  fresh     mix
+  fresh     typecheck
+  fresh     render
+  fresh     qa
+  always    package
+next: FIXTURE voice: engine test only; never READY
+
+real	0m2.945s
+user	0m0.045s
+sys	0m0.166s

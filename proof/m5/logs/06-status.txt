@@ -1,0 +1,24 @@
+engine: BOOTSTRAPPING (milestone 4)
+  1-project: DONE
+  2-rig-motions-environments: DONE
+  3-visual-benchmark: DONE (owner accepted limitations 2026-12-12)
+  4-audio-alignment-captions: IMPLEMENTED (fixture-verified with synthesizer timings and with local Whisper small.en); real narration QA pending
+  5-start-continue-workflow: NOT_STARTED
+last successful check: 2026-12-12 npm run check + npm run fixture:e2e -- --asr whisper
+engine blocker: Remotion free-licence eligibility still to be confirmed by owner. Real narration not yet tested (needs an owner voice sample or the first episode).
+
+episode EP-FIXTURE: REVIEW_REQUIRED (FIXTURE voice)
+  updated 2026-12-12T19:37:49.486Z; last successful stage: package
+  voice: present (out/fixture/EP-FIXTURE/voiceover.FIXTURE.wav)
+  stages (final):
+    always    voice
+    always    validate
+    fresh     align
+    fresh     timeline
+    fresh     mix
+    fresh     typecheck
+    fresh     render
+    fresh     qa
+    always    package
+  QA: automated PASS; visual PENDING (agent must inspect contact sheet and phone frames; record findings); listening PENDING owner playback
+next: FIXTURE voice: engine test only; never READY

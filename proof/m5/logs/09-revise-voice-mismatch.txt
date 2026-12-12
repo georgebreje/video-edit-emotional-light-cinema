@@ -1,0 +1,14 @@
+CONTINUE EP-FIXTURE (final 1080×1920)
+> voice
+voice: out/m5-proof/EP-FIXTURE-revise/voiceover.FIXTURE.wav, 13.28 s
+> validate
+  OK   film.template.json anchors are all script phrases
+INPUTS VALID
+> align
+audio: pcm_s16le 16000 Hz 1 ch, 13.28 s; speech 180–12240 ms
+match 63.6% (5 substituted, 7 missing, 0 extra); 8 captions
+wrote out/m5-proof/EP-FIXTURE-revise/alignment.json, out/m5-proof/EP-FIXTURE-revise/captions.json, out/m5-proof/EP-FIXTURE-revise/captions.srt, out/m5-proof/EP-FIXTURE-revise/alignment-report.md
+ERROR transcript matches 63.6% of script words (< 95%)
+
+STOPPED at align (last successful: validate): transcript matches 63.6% of script words (< 95%)
+status BLOCKED: fix the blocker, then run: npm run build -- EP-FIXTURE (blocker: align: transcript matches 63.6% of script words (< 95%))

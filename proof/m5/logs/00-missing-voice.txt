@@ -1,0 +1,14 @@
+--- run 1
+CONTINUE EP-FIXTURE (final 1080×1920)
+> voice
+
+STOPPED at voice (last successful: none): voice file not found: <repo>\out\m5-proof\EP-NOVOICE\voiceover.mp3
+status AWAITING_VOICE: owner: save the voice as <repo>\out\m5-proof\EP-NOVOICE\voiceover.mp3, then send CONTINUE (npm run build -- EP-FIXTURE)
+exit 2
+--- run 2
+CONTINUE EP-FIXTURE (final 1080×1920)
+> voice
+
+STOPPED at voice (last successful: none): voice file not found: <repo>\out\m5-proof\EP-NOVOICE\voiceover.mp3
+status AWAITING_VOICE: owner: save the voice as <repo>\out\m5-proof\EP-NOVOICE\voiceover.mp3, then send CONTINUE (npm run build -- EP-FIXTURE)
+exit 2
