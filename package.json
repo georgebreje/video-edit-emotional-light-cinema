@@ -14,13 +14,22 @@
     "check": "npm run typecheck && npm run test",
     "render:benchmark": "tsx scripts/render-benchmark.ts",
     "stills": "tsx scripts/stills.ts",
-    "diag:pose": "tsx scripts/diag-hug.ts"
+    "diag:pose": "tsx scripts/diag-hug.ts",
+    "validate": "tsx scripts/validate.ts",
+    "align": "tsx scripts/align.ts",
+    "timeline": "tsx scripts/timeline.ts",
+    "render:episode": "tsx scripts/render-episode.ts",
+    "qa": "tsx scripts/qa.ts",
+    "fixture:e2e": "tsx scripts/fixture-e2e.ts",
+    "whisper:install": "tsx scripts/whisper-install.ts"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "5.3.1",
-    "@remotion/cli": "4.0.549",
-    "@remotion/renderer": "4.0.549",
     "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/install-whisper-cpp": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "ajv": "8.20.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.549"

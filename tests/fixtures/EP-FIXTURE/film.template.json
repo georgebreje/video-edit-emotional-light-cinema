@@ -1,0 +1,316 @@
+{
+  "id": "EP-FIXTURE",
+  "captionTop": 300,
+  "thumbnail": {
+    "spoken": "held",
+    "edge": "end"
+  },
+  "shots": [
+    {
+      "id": "A-porch",
+      "environment": "FrontDoor",
+      "start": 0,
+      "actors": [
+        {
+          "id": "father",
+          "kind": "father",
+          "x": -60,
+          "facing": 1,
+          "clips": [
+            {
+              "motion": "walk",
+              "start": 0,
+              "end": 68,
+              "params": {
+                "toX": 450,
+                "carry": "far"
+              }
+            },
+            {
+              "motion": "stop",
+              "start": 68,
+              "end": 80
+            },
+            {
+              "motion": "openDoor",
+              "start": {
+                "spoken": "porch",
+                "offsetMs": 90
+              },
+              "end": 140,
+              "params": {
+                "door": "front",
+                "hand": "near",
+                "reachEnd": 0.3,
+                "releaseAt": 0.62
+              }
+            },
+            {
+              "motion": "walk",
+              "start": 140,
+              "end": 190,
+              "params": {
+                "toX": 640,
+                "carry": "far"
+              }
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "briefcase",
+          "kind": "briefcase",
+          "heldBy": {
+            "actor": "father",
+            "hand": "far"
+          }
+        }
+      ],
+      "doors": {
+        "front": [
+          {
+            "frame": {
+              "spoken": "porch light",
+              "word": "light",
+              "offsetMs": 140
+            },
+            "value": 0
+          },
+          {
+            "frame": 140,
+            "value": 1,
+            "ease": "inOutSine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B-living-room",
+      "environment": "LivingRoom",
+      "start": {
+        "spoken": "Inside",
+        "edge": "before",
+        "offsetMs": 450
+      },
+      "actors": [
+        {
+          "id": "mother",
+          "kind": "mother",
+          "x": 930,
+          "facing": -1,
+          "depth": "background",
+          "depthScale": 0.78,
+          "clips": [
+            {
+              "motion": "idle",
+              "start": 340,
+              "end": 395,
+              "params": {
+                "head": 0.2,
+                "lean": 0.05,
+                "ease": 40
+              }
+            }
+          ]
+        },
+        {
+          "id": "father",
+          "kind": "father",
+          "x": -160,
+          "facing": 1,
+          "clips": [
+            {
+              "motion": "walk",
+              "start": 155,
+              "end": 212,
+              "params": {
+                "toX": 300,
+                "carry": "far"
+              }
+            },
+            {
+              "motion": "stop",
+              "start": 212,
+              "end": 220
+            },
+            {
+              "motion": "putDown",
+              "start": {
+                "spoken": "the bag",
+                "word": "bag",
+                "offsetMs": 300
+              },
+              "end": 260,
+              "params": {
+                "prop": "briefcase",
+                "hand": "far",
+                "releaseAt": 0.55
+              }
+            },
+            {
+              "motion": "walk",
+              "start": 262,
+              "end": 292,
+              "params": {
+                "toX": 500,
+                "stride": 0.5
+              }
+            },
+            {
+              "motion": "kneel",
+              "start": 292,
+              "end": 332,
+              "params": {
+                "frontLeg": "far",
+                "shift": 0.05
+              }
+            },
+            {
+              "motion": "reach",
+              "start": 332,
+              "end": 344,
+              "params": {
+                "hand": "both",
+                "target": {
+                  "kind": "point",
+                  "x": 640,
+                  "y": 1215
+                },
+                "targetFar": {
+                  "kind": "point",
+                  "x": 650,
+                  "y": 1190
+                },
+                "lean": 0.05
+              }
+            },
+            {
+              "motion": "hug",
+              "start": {
+                "spoken": "and held",
+                "word": "and",
+                "offsetMs": 30
+              },
+              "params": {
+                "near": {
+                  "kind": "anchor",
+                  "actor": "child",
+                  "anchor": "back",
+                  "dx": 6
+                },
+                "far": {
+                  "kind": "anchor",
+                  "actor": "child",
+                  "anchor": "upperBack",
+                  "dx": 4
+                },
+                "lean": 0.3,
+                "head": 0.4,
+                "blend": 22
+              }
+            }
+          ]
+        },
+        {
+          "id": "child",
+          "kind": "child",
+          "x": 1180,
+          "facing": -1,
+          "clips": [
+            {
+              "motion": "walk",
+              "start": 260,
+              "end": 342,
+              "params": {
+                "toX": 640
+              }
+            },
+            {
+              "motion": "stop",
+              "start": 342,
+              "end": 348
+            },
+            {
+              "motion": "hug",
+              "start": {
+                "spoken": "held"
+              },
+              "params": {
+                "near": {
+                  "kind": "anchor",
+                  "actor": "father",
+                  "anchor": "shoulder",
+                  "dx": -8,
+                  "dy": 2
+                },
+                "far": {
+                  "kind": "anchor",
+                  "actor": "father",
+                  "anchor": "shoulder",
+                  "dx": -2,
+                  "dy": 10
+                },
+                "lean": 0.2,
+                "head": 0.3,
+                "blend": 20
+              }
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "briefcase",
+          "kind": "briefcase",
+          "heldBy": {
+            "actor": "father",
+            "hand": "far"
+          }
+        }
+      ],
+      "doors": {
+        "front": [
+          {
+            "frame": -10,
+            "value": 0.92
+          }
+        ],
+        "hall": [
+          {
+            "frame": {
+              "spoken": "His son",
+              "offsetMs": 70
+            },
+            "value": 0
+          },
+          {
+            "frame": 338,
+            "value": 1,
+            "ease": "inOutSine"
+          }
+        ]
+      },
+      "camera": [
+        {
+          "frame": 155,
+          "zoom": 1,
+          "cx": 540,
+          "cy": 960
+        },
+        {
+          "frame": 300,
+          "zoom": 1,
+          "cx": 540,
+          "cy": 960
+        },
+        {
+          "frame": 410,
+          "zoom": 1.07,
+          "cx": 600,
+          "cy": 1180
+        }
+      ]
+    }
+  ]
+}

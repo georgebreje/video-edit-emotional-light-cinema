@@ -1,24 +1,36 @@
 {
   "engineStatus": "BOOTSTRAPPING",
-  "bootstrapMilestone": 3,
+  "bootstrapMilestone": 4,
   "bootstrapMilestones": {
     "1-project": "DONE",
     "2-rig-motions-environments": "DONE",
-    "3-visual-benchmark": "REVIEW_REQUIRED",
-    "4-audio-alignment-captions": "NOT_STARTED",
+    "3-visual-benchmark": "DONE (owner accepted limitations 2026-12-12)",
+    "4-audio-alignment-captions": "IMPLEMENTED (fixture-verified); local Whisper install + real narration QA pending",
     "5-start-continue-workflow": "NOT_STARTED"
   },
   "activeEpisode": null,
   "episodeStatus": null,
-  "lastVerifiedStage": "M3 benchmark render: 20/20 tests, all ffprobe checks pass, deterministic (3 identical renders), agent frame inspection done",
-  "lastSuccessfulCheck": "2026-12-10 npm run check + npm run render:benchmark",
+  "lastVerifiedStage": "M4 fixture end-to-end: npm run check 46/46, npm run fixture:e2e -- --full all automated QA checks passed",
+  "lastSuccessfulCheck": "2026-12-12 npm run check + npm run fixture:e2e -- --full",
   "evidence": {
     "report": "proof/bootstrap-report.md",
     "machine": "proof/benchmark/evidence.json",
     "master": "proof/benchmark/benchmark-1080x1920.SILENT-FIXTURE.mp4",
     "masterSha256": "e8f00b404b5f067e635acc488cf90ca769383f396d4f9d55c0045a0dd0aeb779",
-    "contactSheet": "proof/benchmark/contact-sheet.png"
+    "contactSheet": "proof/benchmark/contact-sheet.png",
+    "m4": {
+      "report": "proof/bootstrap-report.md#milestone-4",
+      "qa": "proof/m4/quality-report.md",
+      "machine": "proof/m4/evidence.json",
+      "contactSheet": "proof/m4/contact-sheet.png",
+      "phoneFrames": "proof/m4/phone/"
+    }
   },
-  "blocker": "Owner visual review of the benchmark MP4 (style + motion playback). Owner to confirm Remotion free-licence eligibility.",
-  "ownerVisualApproval": false
+  "blocker": "Owner permission needed for the one-time local Whisper download (npm run whisper:install). Remotion free-licence eligibility still to be confirmed by owner.",
+  "ownerVisualApproval": false,
+  "ownerAcceptedBenchmarkLimitations": {
+    "date": "2026-12-12",
+    "scope": "Owner explicitly accepted the documented benchmark limitations (no agent playback, side-profile rig only, ellipse shadows, phone readability judged from downscaled frames) and asked to start M4. This is not a full visual approval; ENGINE_READY still requires M4–M5 and technical checks."
+  },
+  "nextAction": "After owner approves the Whisper download: install, run align on an owner voice sample (or the first episode), then Milestone 5."
 }

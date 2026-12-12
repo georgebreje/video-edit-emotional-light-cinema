@@ -1,46 +1,46 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Episode timeline (frames derived from real audio and word anchors)",
   "type": "object",
   "required": [
-    "fps",
-    "durationFrames",
-    "audioDurationMs",
-    "scenes"
+    "fps", "durationFrames", "audioDurationMs", "finalHoldMs", "estimated",
+    "scriptSha256", "audioSha256", "alignmentSha256", "thumbnailFrame", "scenes", "anchors"
   ],
+  "additionalProperties": false,
   "properties": {
-    "fps": {
-      "const": 30
-    },
-    "durationFrames": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "audioDurationMs": {
-      "type": "integer",
-      "minimum": 1
-    },
+    "fps": { "const": 30 },
+    "durationFrames": { "type": "integer", "minimum": 1 },
+    "audioDurationMs": { "type": "integer", "minimum": 1 },
+    "finalHoldMs": { "type": "integer", "minimum": 0 },
+    "estimated": { "type": "boolean" },
+    "scriptSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "audioSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "alignmentSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "thumbnailFrame": { "type": "integer", "minimum": 0 },
     "scenes": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "beatId",
-          "startFrame",
-          "endFrame"
-        ],
+        "required": ["beatId", "startFrame", "endFrame"],
         "properties": {
-          "beatId": {
-            "type": "string"
-          },
-          "startFrame": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "endFrame": {
-            "type": "integer",
-            "minimum": 1
-          }
+          "beatId": { "type": "string" },
+          "startFrame": { "type": "integer", "minimum": 0 },
+          "endFrame": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "anchor", "word", "ms", "frame"],
+        "properties": {
+          "path": { "type": "string" },
+          "anchor": { "type": "string" },
+          "word": { "type": "string" },
+          "ms": { "type": "integer", "minimum": 0 },
+          "frame": { "type": "integer", "minimum": 0 }
         }
       }
     }

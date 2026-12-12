@@ -1,6 +1,6 @@
 # Bootstrap report — Emotional Light Cinema engine
 
-Status: **Milestones 1–3 complete. Visual benchmark REVIEW_REQUIRED (owner).** Milestones 4–5 not started.
+Status (updated 2026-12-12): **Milestones 1–3 complete; owner accepted the benchmark limitations. Milestone 4 implemented and verified on a fixture voice; local Whisper pending owner-approved download.** Milestone 5 not started.
 Engine is **not** ENGINE_READY. No production episode exists.
 
 Date: 2026-12-10. Platform: Windows 10 (10.0.19045), Git Bash/PowerShell.
@@ -92,3 +92,66 @@ Issues found and fixed during inspection: the hug originally happened on top of 
 ## Next (after owner feedback)
 Milestone 4: JSON-schema validation of storyboard/timeline/captions, audio probing, local Whisper alignment adapter (needs a one-time model download: owner consent requested before downloading), SRT + caption components, frame timeline, audio mix and loudness, packaging.
 Milestone 5: resumable START/CONTINUE CLI with state transitions tested (missing audio, repeated CONTINUE).
+
+---
+
+## Milestone 3: owner decision (2026-12-12)
+The owner explicitly accepted the documented benchmark limitations and asked to start Milestone 4. This is acceptance of limitations, not a full visual approval (`state/production-state.json` keeps `ownerVisualApproval: false` and records the acceptance separately).
+
+## Milestone 4: audio, alignment, captions, timeline, packaging (2026-12-12)
+Status: **implemented and verified on a FIXTURE voice**. Real local Whisper is **not yet installed**: it needs a one-time download that the owner has not yet approved. Real narration QA is pending until the first CONTINUE.
+
+### What was built
+| Piece | Where | What it does |
+|---|---|---|
+| Script words | `src/pipeline/text.ts` | Spoken words with punctuation; normalisation (case, accents, curly apostrophes); weak-word list for captions |
+| Reconciliation | `src/pipeline/align.ts` | Edit-distance alignment of ASR words to the script (also merges "good night"/"goodnight" and apostrophe tokens). It copies real times only. Each word is match / substituted (with what was heard) / missing (no time), plus a list of extra spoken words |
+| Captions | `src/pipeline/captions.ts` | Phrase groups of 2–6 words, broken at punctuation, pauses ≥ 350 ms or line capacity. A group or line never ends on a weak word. Optional `captions.override.json` (explicit groups, amber emphasis). Two balanced lines of ≤ 28 chars. SRT export |
+| Word anchors | `src/pipeline/anchors.ts` | `{"spoken": "<phrase>", "word"?, "occurrence"?, "edge": "start" \| "end" \| "before", "offsetMs"?}`. Missing, ambiguous or unheard anchors are errors, with no fallback time. The key is `spoken`, so it cannot collide with motion targets (`{"kind": "anchor", "anchor": "back"}`) |
+| Episode film | `src/pipeline/film.ts` | `film.template.json` (frame values may be anchors; omitted ends run to the next start) → `film.json` + `timeline.json`. Duration = ceil((audio + hold) × fps). A cut inside a heard word is an error |
+| Signal analysis | `src/pipeline/signal.ts` | RMS windows, speech onset/end from the signal (peak − 26 dB), silences, FFT cross-correlation |
+| Audio I/O | `scripts/lib/audio.ts` | ffprobe probe + full decode. Two-pass `loudnorm` (linear) then a measured static trim to −16 LUFS, true peak ≤ −1.5 dBTP. EBU R128 measurement. Mux (video copied, AAC 192k, padded). Sync measured by correlation over 3 s windows every 4 s |
+| ASR | `scripts/lib/asr.ts` | `whisper` (whisper.cpp 1.5.5 via `@remotion/install-whisper-cpp` 4.0.549, token timestamps, en) or `fixture:<json>` (refuses files not marked `"fixture": true`). ElevenLabs forced alignment is not implemented (needs permission + key) |
+| Fixture voice | `scripts/lib/fixture-voice.ts` | Offline Windows System.Speech voice plus its word positions, for engine tests only |
+| Validation | `scripts/lib/schemas.ts` + `schemas/*.json` | Ajv 8.20.0, JSON Schema 2020-12. Captions/timeline schemas now carry hashes, fixture/estimated flags and unheard words. Storyboard actions accept an optional `at` word binding |
+
+Commands (names verified in `package.json`; run from the repo root):
+`npm run align -- EP-xxx [--asr whisper|fixture:<file>] [--model medium.en] [--min-match 0.95]` ·
+`npm run timeline -- EP-xxx [--hold-ms 800]` ·
+`npm run render:episode -- EP-xxx [--draft]` ·
+`npm run qa -- EP-xxx [--draft]` ·
+`npm run validate -- EP-xxx` ·
+`npm run fixture:e2e [-- --full]` ·
+`npm run whisper:install -- [--model medium.en]` (**network download; owner permission required**).
+Each accepts `--dir <folder>` and `--audio <file>`. A final render never overwrites `final.mp4`: the previous one moves to `versions/`.
+
+### Automated results (actual)
+`npm run check` → typecheck exit 0; **46/46 tests passed** (8 files). New tests:
+- `tests/pipeline.test.ts` (17): normalisation; alignment of exact / missing / substituted / extra / merged words; caption grouping (punctuation, pause, weak-word carry, balanced lines, explicit groups, no timing for unheard captions); anchors (start/end/before/offset; missing, ambiguous and unheard all fail); film resolution (duration, filled ends, cut-inside-word rejection).
+- `tests/signal.test.ts` (3): speech onset after a breath (±20 ms); exact cross-correlation lag in both directions.
+- `tests/audio-io.test.ts` (5, real ffmpeg): probe/decode; corrupt file rejected; loudnorm lands within 0.2 LU of −16 with TP ≤ −1; **sync check measures 0 ms on aligned audio and +120 ms on a deliberately delayed copy**; mux produces AAC padded to the video length and stays in sync.
+- `tests/fixture-episode.test.ts` (1, Windows): the EP-FIXTURE template resolves every anchor against the real fixture voice without errors.
+
+`npm run fixture:e2e -- --full` (FIXTURE voice, 13.28 s; final 423 frames): **all automated QA checks passed**. Highlights from `proof/m4/quality-report.md`:
+- 1080×1920, h264 yuv420p, 30/1, 423 frames, 14.100 s, AAC.
+- Transcript match 100 %; 6 captions, exactly the script words, none ending on a weak word, ≤ 28 chars per line.
+- **Sync 0 ms** in all 3 correlation windows.
+- **−16.0 LUFS**, true peak −3.4 dBTP (the trim after pass 2 was +0.80 dB); the final hold is digital silence.
+- Hook: speech onset 180 ms. Only luma spike: the planned cut at frame 155.
+- Thumbnail rendered at the anchored frame 358 ("held").
+- Render time 129 s for the full render, ~46–75 s for the 540×960 draft.
+
+### Visual inspection (by the agent, on actual frames)
+Inspected `proof/m4/contact-sheet.png` and the 300 px phone frames in `proof/m4/phone/` (hook, both sides of the cut, thumbnail, payoff):
+- Captions are readable at phone size, inside the safe area, and follow the spoken phrases. "held" is in amber italic.
+- The cut lands in the pause before "Inside". The hall door opens on "His son"; both hugs start on "and held".
+- Found and fixed: in my first fixture template the cut came while the father was still outside the door. The porch actions now run 10 frames earlier, so he steps through the doorway at the cut, as in the benchmark.
+- Found and fixed: the hook check had a weak fallback ("first clip starts ≤ frame 90"), which passed even though the actor was off-screen. The automatic OK now comes from the measured speech onset only. A late-speech/visual-hook case is listed for visual confirmation instead.
+
+### Not verified / limitations (honest)
+- **Local Whisper has not run.** The adapter is written against `@remotion/install-whisper-cpp` 4.0.549 but is untested until the one-time download is approved (whisper.cpp 1.5.5 Windows binary from Remotion's mirror plus one model from Hugging Face: `base.en` 148 MB, `small.en` 488 MB, `medium.en` 1.53 GB, `large-v3-turbo` 1.62 GB).
+- **No real narration yet.** The fixture voice (Windows David) is robotic and its word ends are derived (next word start, clipped at measured silences). Its timings come from the synthesizer, not from ASR. Real ElevenLabs narration with breaths and natural pauses is first tested at the first CONTINUE or with an owner sample.
+- Not listened to by the agent: the agent measured the audio but cannot hear it.
+- Voice-over-bed check is N/A: the mix is narration only (no music/ambience/SFX).
+- The animatic (estimated timings), the single build command, START/CONTINUE state transitions and the platform text files are Milestone 5.
+- Scripts must run from the repo root (they resolve `src/index.ts` and `schemas/` relative to it). An attempt from another folder fails with a clear ENOENT.

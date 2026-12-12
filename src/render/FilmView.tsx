@@ -131,7 +131,7 @@ export const FilmView: React.FC<{ film: FilmSpec; captionTop?: number }> = ({ fi
           <rect width={film.width} height={film.height} fill={PALETTE.midnight} opacity={clamp01(1 - state.exposure)} />
         ) : null}
       </svg>
-      <Captions cues={film.captions ?? []} frame={frame} top={captionTop} />
+      <Captions cues={film.captions ?? []} frame={frame} top={film.captionTop ?? captionTop} />
     </AbsoluteFill>
   );
 };

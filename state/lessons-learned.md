@@ -11,3 +11,12 @@ Record actual observed results only.
 - **FFmpeg 9 removed `-vsync`.** Use `-fps_mode passthrough`.
 - **npm 11 blocks install scripts by default.** esbuild works without its postinstall (optional native dependency), so there's no need to approve it.
 - Remotion renders are byte-deterministic here (three identical SHA-256s) with PNG frames, crf 16, x264 slow.
+
+## 2026-12-12 — Milestone 4
+- **System.Speech reports word positions as if the audio were 16 kHz/16-bit.** At 22.05 kHz the positions came out 1.378× too large, and at 44.1 kHz 2.756×. Synthesize fixture voices at 16 kHz; then the positions match the measured silences to ~10 ms.
+- **Derived word ends hide pauses.** "Next word start" as an end ran "kitchen" across a 0.95 s pause. Clip ends at measured silences, or captions will linger and a cut in the pause will look like a cut inside a word.
+- **Two-pass `loudnorm` (linear) landed 0.8 dB under −16 LUFS** on 16 kHz input, both for the fixture voice and a synthetic signal. A measured static trim afterwards (capped by the true-peak target) gives −16.0 after AAC.
+- **Key names in story data must not overlap.** Word anchors first used `"anchor"`, which motion targets already use for body points (`{"kind": "anchor", "anchor": "back"}`). The resolver tried to bind "back" to a spoken word. Word anchors are now `"spoken"`.
+- **"A clip starts" is not "something visible happens".** The hook fallback passed on a walk that began off-screen. Only measured facts get an automatic OK; anything else goes to visual review.
+- **PowerShell execution policy blocks `.ps1` files here.** Keep helpers in TypeScript and pass PowerShell commands on stdin; don't change the policy.
+- Prove a check can fail: the sync check was tested against a deliberately delayed copy (+120 ms measured exactly), not only against good files.

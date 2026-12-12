@@ -77,4 +77,6 @@ export interface FilmSpec {
   fixture?: boolean;
   shots: ShotSpec[];
   captions?: CaptionCue[];
+  /** Caption block top (px). Chosen per episode to stay inside the safe area and clear of the actors. */
+  captionTop?: number;
 }

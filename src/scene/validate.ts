@@ -73,5 +73,8 @@ export const validateFilm = (film: FilmSpec): string[] => {
     if (c.lines.some((l) => l.length === 0 || l.some((w) => !w.text.trim()))) e(`caption at ${c.startFrame}: empty text`);
     capEnd = c.endFrame;
   }
+  if (film.captionTop !== undefined && !(film.captionTop >= 220 && film.captionTop <= 1380)) {
+    e(`captionTop ${film.captionTop} is outside the caption safe area (220..1380 for a two-line block)`);
+  }
   return errs;
 };

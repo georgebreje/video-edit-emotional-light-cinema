@@ -24,5 +24,19 @@ export const RemotionRoot: React.FC = () => (
       height={bench.height}
       defaultProps={{ film: bench as unknown as Record<string, unknown>, captionTop: 300 }}
     />
+    {/* Production episodes: the resolved film.json is passed as inputProps by scripts/render-episode.ts. */}
+    <Composition
+      id="Episode"
+      component={FilmComposition}
+      durationInFrames={bench.durationFrames}
+      fps={bench.fps}
+      width={bench.width}
+      height={bench.height}
+      defaultProps={{ film: bench as unknown as Record<string, unknown>, captionTop: 300 }}
+      calculateMetadata={({ props }) => {
+        const f = props.film as unknown as FilmSpec;
+        return { durationInFrames: f.durationFrames, fps: f.fps, width: f.width, height: f.height };
+      }}
+    />
   </>
 );
